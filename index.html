@@ -679,6 +679,32 @@
     }
     .print-page .label .col-center{
       transform: translate(var(--meta-x, 0px), var(--meta-y, 0px)) !important;
+      color: #000000 !important;
+      font-weight: 600 !important;
+    }
+    .print-page .label, .print-page .label *{
+      -webkit-font-smoothing: none !important;
+      font-smooth: never !important;
+      text-rendering: geometricPrecision !important;
+      text-shadow: none !important;
+    }
+    .print-page .label svg, .print-page .label svg *{
+      shape-rendering: crispEdges !important;
+      image-rendering: pixelated !important;
+    }
+    .print-page .label .meta-line,
+    .print-page .label .exp-block,
+    .print-page .label .gs1-text,
+    .print-page .label .lot-text,
+    .print-page .label .orig-en,
+    .print-page .label .orig-fr,
+    .print-page .label .title1,
+    .print-page .label .title2{
+      color: #000000 !important;
+    }
+    .print-page .label .gs1-text,
+    .print-page .label .lot-text{
+      font-weight: 800 !important;
     }
     .print-page .label .col-right{
       display: flex !important;
@@ -2054,9 +2080,10 @@
             </label>
             <label class="field"><span>Método de impresión</span>
               <select id="sel-print-method">
-                <option value="auto" selected>🎯 Automático (Según Impresora Activa)</option>
-                <option value="browser-print">🪟 Driver de Windows (Spooler Térmico)</option>
+                <option value="auto" selected>🎯 Automático (Máxima Claridad Zebra)</option>
+                <option value="windows-raw-zpl">⚡ ZPL Directo Nativo (Cola Windows RAW · .exe)</option>
                 <option value="zebra-direct">⚡ Directo a Zebra (Browser Print)</option>
+                <option value="browser-print">🪟 Driver de Windows (Alta Nitidez 1-Bit)</option>
                 <option value="web-serial">🔌 Puerto Serie / USB Directo</option>
                 <option value="network-raw">🌐 Red Industrial TCP/IP (Raw 9100)</option>
                 <option value="zebra-file">💾 Descargar archivo .ZPL</option>
@@ -2324,6 +2351,46 @@
             Configuración de hardware directo para cabezales térmicos Zebra (ZD420, ZT410, ZD220, GK420d, etc.) optimizada para rollo PTI de 4" × 2".
           </div>
 
+          <!-- Perfil de Nitidez Térmica y Modo de Etiqueta -->
+          <div style="background:linear-gradient(135deg,#ecfdf5,#f0f9ff);border:1px solid #a7f3d0;border-radius:8px;padding:10px 12px;margin-bottom:12px;">
+            <div style="font-size:11.5px;font-weight:800;color:#065f46;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;">
+              <span>✨ Optimización de Claridad y Nitidez Térmica PTI</span>
+              <span class="pill" style="background:#dcfce7;color:#15803d;border-color:#86efac;font-size:10px;">Grado ANSI A</span>
+            </div>
+            <div class="row2" style="margin-bottom:6px;">
+              <label class="field" style="margin-bottom:0;">
+                <span>Perfil de Nitidez Térmica</span>
+                <select id="zb-clarity-profile">
+                  <option value="max-clarity" selected>🎯 Máxima Claridad (2-3 IPS · Contraste Alto)</option>
+                  <option value="balanced">⚖️ Estándar Balanceado (4 IPS · Óptimo)</option>
+                  <option value="high-speed">⚡ Alta Producción (6 IPS · Calor Alto)</option>
+                </select>
+              </label>
+              <label class="field" style="margin-bottom:0;">
+                <span>Modo de Impresión (^MT)</span>
+                <select id="zb-media-mode">
+                  <option value="AUTO" selected>Automático (Conservar impresora)</option>
+                  <option value="D">Térmica Directa (^MTD - Sin Ribbon)</option>
+                  <option value="T">Transferencia Térmica (^MTT - Con Ribbon)</option>
+                </select>
+              </label>
+            </div>
+            <div class="row2" style="margin-top:6px;">
+              <label class="field" style="margin-bottom:0;">
+                <span>Refuerzo Tipográfico y Barras</span>
+                <select id="zb-barcode-density">
+                  <option value="crisp" selected>🔍 Nitidez Reforzada (Textos +15% · Barras ANSI)</option>
+                  <option value="standard">📏 Estándar Compacto</option>
+                </select>
+              </label>
+              <div style="display:flex;align-items:flex-end;">
+                <button class="btn small" id="btn-zb-apply-max-clarity" type="button" style="width:100%;height:34px;background:#059669;border-color:#047857;font-weight:700;" title="Aplica velocidad lenta, densidad óptima y refuerzo tipográfico para máxima nitidez">
+                  ✨ Aplicar Máxima Claridad
+                </button>
+              </div>
+            </div>
+          </div>
+
           <!-- Resolución y Velocidad -->
           <div class="row2">
             <label class="field">
@@ -2337,8 +2404,8 @@
               <span>Velocidad de Impresión (^PR)</span>
               <select id="zb-speed">
                 <option value="2">2 IPS (50 mm/s) - Máx. Definición</option>
-                <option value="3">3 IPS (76 mm/s)</option>
-                <option value="4" selected>4 IPS (101 mm/s) - Recomendado</option>
+                <option value="3" selected>3 IPS (76 mm/s) - Alta Nitidez (Recomendado)</option>
+                <option value="4">4 IPS (101 mm/s) - Estándar</option>
                 <option value="5">5 IPS (127 mm/s)</option>
                 <option value="6">6 IPS (152 mm/s) - Producción alta</option>
               </select>
@@ -2349,12 +2416,12 @@
           <div style="margin-top:4px;margin-bottom:12px;background:var(--panel-2);padding:10px 12px;border-radius:6px;border:1px solid var(--line);">
             <div class="adj-row">
               <span class="adj-name">Oscuridad / Densidad Térmica (~SD)</span>
-              <span class="adj-val" id="lbl-val-zb-dark" style="font-size:12px;">20 / 30</span>
+              <span class="adj-val" id="lbl-val-zb-dark" style="font-size:12px;">22 / 30</span>
             </div>
-            <input type="range" class="adj-slider" id="rng-zb-dark" min="0" max="30" step="1" value="20">
+            <input type="range" class="adj-slider" id="rng-zb-dark" min="0" max="30" step="1" value="22">
             <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--ink-dim);margin-top:2px;">
               <span>0 (Más claro)</span>
-              <span style="color:var(--green-bright);font-weight:600;">18 a 24 (Óptimo para código de barras)</span>
+              <span style="color:var(--green-bright);font-weight:600;">20 a 24 (Óptimo para nitidez y código de barras)</span>
               <span>30 (Máx. calor)</span>
             </div>
           </div>
@@ -6606,13 +6673,16 @@
 
   const DEFAULT_ZEBRA_CONFIG = {
     dpi: 203,            // 203 DPI standard (8 dots/mm) o 300 DPI
-    darkness: 20,        // 0 to 30 (~SD)
-    speed: 4,            // 2 to 6 ips (^PR)
+    darkness: 22,        // 0 to 30 (~SD) — 22 óptimo para negro sólido nítido sin sangrado térmico
+    speed: 3,            // 2 to 6 ips (^PR) — 3 IPS maximiza definición de microtextos y barras GS1
     offsetX: 0,          // -60 to +60 dots (^LS)
     offsetY: 0,          // -60 to +60 dots (^LT)
     orientation: 'N',    // Normal 'N' (^PON) o Invertida 'I' (^POI)
     sensor: 'Y',         // Gap/Muesca 'Y' (^MNY), Black Mark 'M', Continuo 'N'
     copies: 1,           // 1 to 9999 (^PQ)
+    mediaMode: 'AUTO',   // 'AUTO' | 'D' (Direct Thermal ^MTD) | 'T' (Thermal Transfer ^MTT)
+    clarityProfile: 'max-clarity', // 'max-clarity' | 'balanced' | 'high-speed'
+    barcodeDensity: 'crisp',       // 'crisp' | 'standard'
     selectedPrinter: ''
   };
 
@@ -10448,6 +10518,8 @@
         background: 'transparent'
       };
       JsBarcode(svgEl, String(value).trim(), Object.assign({}, defaultOpts, opts));
+      svgEl.setAttribute('shape-rendering', 'crispEdges');
+      svgEl.querySelectorAll('rect').forEach(r => r.setAttribute('shape-rendering', 'crispEdges'));
     }catch(e){
       console.warn('Barcode rendering fallback for ' + fmt + ':', e.message);
       try {
@@ -11228,6 +11300,32 @@
         }
         .print-page .label .col-center {
           transform: translate(var(--meta-x, 0px), var(--meta-y, 0px)) !important;
+          color: #000000 !important;
+          font-weight: 600 !important;
+        }
+        .print-page .label, .print-page .label * {
+          -webkit-font-smoothing: none !important;
+          font-smooth: never !important;
+          text-rendering: geometricPrecision !important;
+          text-shadow: none !important;
+        }
+        .print-page .label svg, .print-page .label svg * {
+          shape-rendering: crispEdges !important;
+          image-rendering: pixelated !important;
+        }
+        .print-page .label .meta-line,
+        .print-page .label .exp-block,
+        .print-page .label .gs1-text,
+        .print-page .label .lot-text,
+        .print-page .label .orig-en,
+        .print-page .label .orig-fr,
+        .print-page .label .title1,
+        .print-page .label .title2 {
+          color: #000000 !important;
+        }
+        .print-page .label .gs1-text,
+        .print-page .label .lot-text {
+          font-weight: 800 !important;
         }
         .print-page .label .size-wrap {
           align-items: center !important;
@@ -11243,10 +11341,11 @@
         }
         .print-page .label .size-lbl {
           font-size: var(--size-size, 13px) !important;
+          font-weight: 900 !important;
           line-height: 1 !important;
         }
         .print-page .label .size-box {
-          border: 2px solid #000000 !important;
+          border: 2.5px solid #000000 !important;
           background-color: #ffffff !important;
           color: #000000 !important;
           -webkit-print-color-adjust: exact !important;
@@ -11259,6 +11358,7 @@
           min-width: 28px !important;
           width: auto !important;
           box-sizing: border-box !important;
+          font-weight: 900 !important;
         }
       }
     `;
@@ -12174,10 +12274,10 @@
     if(!$('zb-dpi')) return;
     $('zb-dpi').value = String(zebraConfig.dpi || 203);
     $('badge-zebra-dpi').textContent = zebraConfig.dpi + ' DPI (' + (zebraConfig.dpi == 300 ? 'Alta Res' : 'Estándar') + ')';
-    if($('lbl-zpl-mode-badge')) $('lbl-zpl-mode-badge').textContent = 'ZPL II · ' + zebraConfig.dpi + ' DPI';
+    if($('lbl-zpl-mode-badge')) $('lbl-zpl-mode-badge').textContent = 'ZPL II · ' + zebraConfig.dpi + ' DPI · ANSI A';
     if($('quick-zb-badge')) $('quick-zb-badge').textContent = 'Zebra ' + zebraConfig.dpi + ' DPI';
 
-    $('zb-speed').value = String(zebraConfig.speed || 4);
+    $('zb-speed').value = String(zebraConfig.speed || 3);
     $('rng-zb-dark').value = zebraConfig.darkness;
     $('lbl-val-zb-dark').textContent = zebraConfig.darkness + ' / 30';
 
@@ -12191,17 +12291,73 @@
     $('zb-orient').value = zebraConfig.orientation || 'N';
     $('zb-copies').value = zebraConfig.copies || 1;
 
+    if($('zb-clarity-profile')) $('zb-clarity-profile').value = zebraConfig.clarityProfile || 'max-clarity';
+    if($('zb-media-mode')) $('zb-media-mode').value = zebraConfig.mediaMode || 'AUTO';
+    if($('zb-barcode-density')) $('zb-barcode-density').value = zebraConfig.barcodeDensity || 'crisp';
+
     updateQuickSummary();
   }
 
   function updateQuickSummary(){
     if($('quick-zb-summary')){
-      $('quick-zb-summary').textContent = `${zebraConfig.dpi} DPI · Oscuridad: ${zebraConfig.darkness} · Vel: ${zebraConfig.speed} IPS · Offset (${zebraConfig.offsetX}, ${zebraConfig.offsetY})`;
+      const modeLbl = zebraConfig.mediaMode === 'D' ? ' · Térmica Directa' : (zebraConfig.mediaMode === 'T' ? ' · Ribbon' : '');
+      const profLbl = (zebraConfig.clarityProfile || 'max-clarity') === 'max-clarity' ? ' · Máx. Claridad' : '';
+      $('quick-zb-summary').textContent = `${zebraConfig.dpi} DPI · Oscuridad: ${zebraConfig.darkness} · Vel: ${zebraConfig.speed} IPS${modeLbl}${profLbl} · Offset (${zebraConfig.offsetX}, ${zebraConfig.offsetY})`;
     }
+  }
+
+  function applyZebraClarityProfile(profile){
+    zebraConfig.clarityProfile = profile || 'max-clarity';
+    if(profile === 'max-clarity'){
+      zebraConfig.speed = (zebraConfig.dpi === 300) ? 3 : 2;
+      zebraConfig.darkness = 22;
+      zebraConfig.barcodeDensity = 'crisp';
+    } else if(profile === 'balanced'){
+      zebraConfig.speed = 4;
+      zebraConfig.darkness = 20;
+      zebraConfig.barcodeDensity = 'crisp';
+    } else if(profile === 'high-speed'){
+      zebraConfig.speed = 6;
+      zebraConfig.darkness = 24;
+      zebraConfig.barcodeDensity = 'standard';
+    }
+    saveZebraConfig(zebraConfig);
+    syncZebraUI();
+    generateZPL();
   }
 
   function bindZebraControls(){
     if(!$('zb-dpi')) return;
+
+    if($('zb-clarity-profile')){
+      $('zb-clarity-profile').addEventListener('change', (e)=>{
+        applyZebraClarityProfile(e.target.value);
+      });
+    }
+
+    if($('zb-media-mode')){
+      $('zb-media-mode').addEventListener('change', (e)=>{
+        zebraConfig.mediaMode = e.target.value || 'AUTO';
+        saveZebraConfig(zebraConfig);
+        updateQuickSummary();
+        generateZPL();
+      });
+    }
+
+    if($('zb-barcode-density')){
+      $('zb-barcode-density').addEventListener('change', (e)=>{
+        zebraConfig.barcodeDensity = e.target.value || 'crisp';
+        saveZebraConfig(zebraConfig);
+        generateZPL();
+      });
+    }
+
+    if($('btn-zb-apply-max-clarity')){
+      $('btn-zb-apply-max-clarity').addEventListener('click', ()=>{
+        applyZebraClarityProfile('max-clarity');
+        alert(`✨ Perfil de Máxima Claridad Térmica aplicado:\n• Resolución nativa: ${zebraConfig.dpi} DPI (^JMA 1:1)\n• Velocidad óptima: ${zebraConfig.speed} IPS\n• Densidad térmica: ${zebraConfig.darkness} / 30\n• Textos reforzados con ajuste de línea (^FB) y zonas mudas ANSI A`);
+      });
+    }
 
     $('zb-dpi').addEventListener('change', (e)=>{
       zebraConfig.dpi = parseInt(e.target.value, 10) || 203;
@@ -12210,7 +12366,7 @@
     });
 
     $('zb-speed').addEventListener('change', (e)=>{
-      zebraConfig.speed = parseInt(e.target.value, 10) || 4;
+      zebraConfig.speed = parseInt(e.target.value, 10) || 3;
       syncZebraUI();
       generateZPL();
     });
@@ -12272,12 +12428,12 @@
     });
 
     $('btn-reset-zb-cfg').addEventListener('click', ()=>{
-      if(confirm('¿Restablecer parámetros de impresora Zebra a los valores predeterminados?')){
+      if(confirm('¿Restablecer parámetros de impresora Zebra a los valores óptimos de máxima claridad?')){
         zebraConfig = Object.assign({}, DEFAULT_ZEBRA_CONFIG);
         saveZebraConfig(zebraConfig);
         syncZebraUI();
         generateZPL();
-        alert('Configuración de Zebra restablecida a valores estándar.');
+        alert('Configuración de Zebra restablecida a valores óptimos de máxima claridad.');
       }
     });
 
@@ -12285,10 +12441,16 @@
     $('btn-zb-calibrate-sensor').addEventListener('click', async ()=>{
       const calibZpl = `~JC\n^XA^XZ`;
       try {
+        const activePrn = getActivePrinter();
+        if(isLocalhostExeEnvironment() && activePrn && isZebraLikePrinter(activePrn)){
+          await sendZplToLocalWindowsSpooler(calibZpl, activePrn.queue || activePrn.name);
+          alert(`🎯 Comando de auto-calibración de sensor (~JC) enviado por cola RAW a "${activePrn.queue || activePrn.name}".`);
+          return;
+        }
         await sendZplToZebraBrowserPrint(calibZpl);
         alert('🎯 Comando de auto-calibración de sensor (~JC) enviado a la impresora Zebra.');
       } catch(e){
-        const dl = confirm(`Zebra Browser Print no respondió (${e.message}).\n\n¿Deseas descargar el comando de calibración (~JC.zpl) para enviarlo a la impresora?`);
+        const dl = confirm(`No se pudo enviar automáticamente la calibración (~JC) (${e.message}).\n\n¿Deseas descargar el comando de calibración (~JC.zpl) para enviarlo a la impresora?`);
         if(dl) downloadZplFile(calibZpl, 'calibrar_sensor_zebra_JC.zpl');
       }
     });
@@ -12318,10 +12480,18 @@
     });
 
     // Test Print ZPL Button
-    $('btn-test-print-zpl').addEventListener('click', ()=>{
+    $('btn-test-print-zpl').addEventListener('click', async ()=>{
       const testZpl = generateDiagnosticZPL();
       $('zpl-output').value = testZpl;
-      if(confirm('Se generó la etiqueta de prueba de calibración.\n¿Deseas descargar el archivo .ZPL de prueba para enviarlo a la Zebra?')){
+      const activePrn = getActivePrinter();
+      if(isLocalhostExeEnvironment() && activePrn && isZebraLikePrinter(activePrn)){
+        try {
+          await sendZplToLocalWindowsSpooler(testZpl, activePrn.queue || activePrn.name);
+          alert(`🧪 Etiqueta de prueba de nitidez enviada directamente en ZPL RAW a "${activePrn.queue || activePrn.name}".`);
+          return;
+        } catch(e){}
+      }
+      if(confirm('Se generó la etiqueta de prueba de calibración y nitidez.\n¿Deseas descargar el archivo .ZPL de prueba para enviarlo a la Zebra?')){
         downloadZplFile(testZpl, 'prueba_calibracion_zebra.zpl');
       }
     });
@@ -12449,316 +12619,425 @@
     URL.revokeObjectURL(url);
   }
 
+  function sanitizeZplText(str){
+    return String(str || '')
+      .replace(/[\r\n\t]+/g, ' ')
+      .replace(/[\^~\\]/g, ' ')
+      .replace(/\s{2,}/g, ' ')
+      .trim();
+  }
+
+  function estimateCode128Modules(data, hasFnc1 = false){
+    const s = String(data || '');
+    let i = 0;
+    let codewords = 1; // Start code
+    if(hasFnc1) codewords += 1;
+    let mode = null;
+    while(i < s.length){
+      let digitRun = 0;
+      while(i + digitRun < s.length && s[i + digitRun] >= '0' && s[i + digitRun] <= '9'){
+        digitRun++;
+      }
+      if((mode === null && digitRun >= 4) || (mode === 'C' && digitRun >= 2) || (mode === 'B' && digitRun >= 6)){
+        if(mode !== 'C'){
+          if(mode !== null) codewords += 1;
+          mode = 'C';
+        }
+        const pairs = Math.floor(digitRun / 2);
+        codewords += pairs;
+        i += pairs * 2;
+      } else {
+        if(mode !== 'B'){
+          if(mode !== null) codewords += 1;
+          mode = 'B';
+        }
+        codewords += 1;
+        i += 1;
+      }
+    }
+    codewords += 2; // Check digit + Stop
+    return (codewords * 11) + 2;
+  }
+
+  function isZebraLikePrinter(prn){
+    if(!prn) return false;
+    const hay = `${prn.name || ''} ${prn.queue || ''} ${prn.model || ''}`.toLowerCase();
+    return /zebra|zdesigner|zt\d|zd\d|gk\d|gx\d|gc\d|zq\d|zpl|tlp|lp2844/.test(hay);
+  }
+
+  async function sendZplToLocalWindowsSpooler(zplString, printerName){
+    if(!isLocalhostExeEnvironment()){
+      throw new Error('Cola RAW directa disponible solo en la app de escritorio (.exe)');
+    }
+    const ctrl = new AbortController();
+    const tid = setTimeout(() => ctrl.abort(), 4500);
+    const res = await fetch('/api/print-raw-zpl', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json; charset=utf-8' },
+      body: JSON.stringify({
+        printerName: String(printerName || '').trim(),
+        zpl: zplString
+      }),
+      signal: ctrl.signal
+    });
+    clearTimeout(tid);
+    const data = await res.json().catch(() => ({}));
+    if(!res.ok || !data.ok){
+      throw new Error(data.error || ('Error HTTP ' + res.status));
+    }
+    return data;
+  }
+
   function generateDiagnosticZPL(){
-    const is300 = (zebraConfig.dpi === 300);
+    const zCfg = zebraConfig || DEFAULT_ZEBRA_CONFIG;
+    const is300 = (parseInt(zCfg.dpi, 10) === 300);
+    const S = is300 ? (1200 / 812) : 1.0;
+    const px = (v) => Math.round(v * S);
     const pw = is300 ? 1200 : 812;
     const ll = is300 ? 600 : 406;
-    return `~SD${String(zebraConfig.darkness).padStart(2,'0')}
+    const spd = Math.max(2, Math.min(6, parseInt(zCfg.speed, 10) || 3));
+    const dark = String(Math.min(30, Math.max(0, parseInt(zCfg.darkness, 10) || 22))).padStart(2, '0');
+    const mediaCmd = (zCfg.mediaMode === 'D' || zCfg.mediaMode === 'T') ? `^MT${zCfg.mediaMode}` : '';
+    return `~SD${dark}
 ^XA
-^PR${zebraConfig.speed},${zebraConfig.speed}
+^CI28
+^JMA
+^MD0
+${mediaCmd}
+^PR${spd},${spd},${spd}
+^MN${zCfg.sensor || 'Y'}
+^PO${zCfg.orientation === 'I' ? 'I' : 'N'}
 ^PW${pw}
 ^LL${ll}
 ^LH0,0
-^FO30,30^GB${pw-60},${ll-60},3^FS
-^FO60,60^A0N,32,32^FDPTI LABEL STUDIO - PRUEBA ZEBRA^FS
-^FO60,105^A0N,24,24^FDResolucion: ${zebraConfig.dpi} DPI | Oscuridad: ${zebraConfig.darkness} | Vel: ${zebraConfig.speed} IPS^FS
-^FO60,140^A0N,22,22^FDOffsets: X=${zebraConfig.offsetX} dots, Y=${zebraConfig.offsetY} dots | Sensor: ^MN${zebraConfig.sensor}^FS
-^FO60,180^BY2,2,60^BCN,60,Y,N,N^FDTEST-ZEBRA-4X2^FS
-^FO60,280^A0N,20,20^FDCalibracion correcta: 4.0 x 2.0 pulgadas exactas^FS
+^FO${px(20)},${px(18)}^GB${pw - px(40)},${ll - px(36)},${px(3)}^FS
+^FO${px(40)},${px(36)}^A0N,${px(30)},${px(28)}^FB${pw - px(80)},1,0,C^FDPTI PACKING AGV - PRUEBA DE NITIDEZ ZEBRA^FS
+^FO${px(40)},${px(78)}^A0N,${px(22)},${px(20)}^FB${pw - px(80)},1,0,C^FDRes: ${zCfg.dpi} DPI (1:1 ^JMA) | Oscuridad: ${dark}/30 | Vel: ${spd} IPS^FS
+^FO${px(40)},${px(110)}^A0N,${px(20)},${px(18)}^FB${pw - px(80)},1,0,C^FDOffsets: X=${zCfg.offsetX || 0} Y=${zCfg.offsetY || 0} | Sensor: ^MN${zCfg.sensor || 'Y'} | Modo: ${zCfg.mediaMode || 'AUTO'}^FS
+^FO${px(140)},${px(150)}^BY${is300 ? 3 : 2},3,${px(72)}^BCN,${px(72)},Y,N,N,A^FDTEST-AGV-4X2-OK^FS
+^FO${px(40)},${px(268)}^A0N,${px(20)},${px(18)}^FB${pw - px(80)},1,0,C^FDTexto fino de prueba: GGN 4063651782738 · FDA 18543627422 · México^FS
+^FO${px(280)},${px(305)}^GB${px(252)},${px(64)},${px(64)},B,${px(3)}^FS
+^FO${px(280)},${px(318)}^A0N,${px(42)},${px(38)}^FB${px(252)},1,0,C^FR^FDVPC 98 42^FS
 ^PQ1,0,1,Y
-^XZ`;
+^XZ`.replace(/\n{2,}/g, '\n');
   }
 
-  // --- Dynamic ZPL Generator (203 & 300 DPI) ---
+  // --- Optimized High-Clarity ZPL II Generator (203 & 300 DPI · ANSI Grade A) ---
   function generateZPL(customCopies){
     const state = currentState();
     const rec = (state && state.rec) ? state.rec : SAMPLE_FALLBACK_RECORD;
     const packdate = (state && state.packdate) ? state.packdate : ($('in-packdate') ? $('in-packdate').value : new Date().toISOString().slice(0, 10));
-    const lote = (state && state.lote) ? state.lote : ($('in-lote') ? $('in-lote').value.trim() : '6B13B09118058');
-    const sizeVal = (state && state.size !== undefined && state.size !== '') ? state.size : ($('in-size') ? $('in-size').value.trim().toUpperCase() : (customLayout.defaultSize || 'R1'));
+    const rawLote = (state && state.lote) ? state.lote : ($('in-lote') ? $('in-lote').value.trim() : '6B13B09118058');
+    const cleanLote = sanitizeZplText(rawLote).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 13);
+    const sizeVal = sanitizeZplText((state && state.size !== undefined && state.size !== '') ? state.size : ($('in-size') ? $('in-size').value.trim().toUpperCase() : (customLayout.defaultSize || 'R1'))).toUpperCase();
 
     const gtin = rec.ean14 || '10850012345675';
-    const cleanGtin = (gtin || '').trim().padStart(14, '0');
+    const cleanGtin = String(gtin || '').replace(/\D/g, '').padStart(14, '0').slice(0, 14);
     const dateYYMMDD = dateToYYMMDD(packdate);
     const dateUS = dateToUS(packdate);
-    const vpc = computeVoicePick(gtin, lote, packdate);
+    const vpc = computeVoicePick(cleanGtin, cleanLote, packdate);
     const names = getProductNames(rec);
 
     const zCfg = zebraConfig || DEFAULT_ZEBRA_CONFIG;
-    const copies = (customCopies !== undefined) ? customCopies : (parseInt(zCfg.copies, 10) || 1);
+    const copies = Math.max(1, (customCopies !== undefined) ? parseInt(customCopies, 10) || 1 : (parseInt(zCfg.copies, 10) || 1));
 
     const is300 = (parseInt(zCfg.dpi, 10) === 300);
-    const scale = is300 ? 1.4778 : 1.0;
+    const S = is300 ? (1200 / 812) : 1.0;
+    const px = (v) => Math.round(v * S);
     const pw = is300 ? 1200 : 812;
     const ll = is300 ? 600 : 406;
+    const isCrisp = (zCfg.barcodeDensity !== 'standard');
 
-    // Dynamic ZPL components
-    let originZpl = '';
-    if(customLayout.showOrigin){
-      const oSize = customLayout.originSize || 11;
-      const oYOffset = customLayout.originY || 0;
-      const enH = Math.round(oSize * (is300 ? 2.25 : 1.45));
-      const frH = Math.max(10, Math.round(enH * 0.85));
-
-      let enTxt = names.originEn;
-      let frTxt = names.originFr;
-      if(customLayout.originCustomText && customLayout.originCustomText.trim()){
-        const parts = customLayout.originCustomText.split(/\s*[\/\n]\s*/);
-        enTxt = parts[0] || names.originEn;
-        frTxt = parts[1] || '';
-      }
-
-      const oXOffset = customLayout.originX || 0;
-      const xPos = Math.round((40 + oXOffset) * (is300 ? scale : 1));
-      const y1 = Math.round((166 + oYOffset) * (is300 ? scale : 1));
-      const y2 = Math.round((186 + oYOffset) * (is300 ? scale : 1));
-      const colLeftW_zpl = Math.round((customLayout.colLeftW || 152) * (is300 ? scale : 1));
-
-      if(frTxt){
-        originZpl = `^FO${xPos},${y1}^A0N,${enH},${enH}^FB${colLeftW_zpl},1,0,C^FD${enTxt}^FS\n^FO${xPos},${y2}^A0N,${frH},${frH}^FB${colLeftW_zpl},1,0,C^FD${frTxt}^FS`;
-      } else {
-        originZpl = `^FO${xPos},${y1}^A0N,${enH},${enH}^FB${colLeftW_zpl},1,0,C^FD${enTxt}^FS`;
-      }
-    }
-
-    const gs1H = Math.round(customLayout.gs1H * (is300 ? 1.77 : 1.15));
-    const upcH = Math.round(customLayout.upcH * (is300 ? 1.62 : 1.05));
-
-    // UPC-A Barcode with checksum verification
-    const rawUpc = (rec.ean12_13 || rec.upc || '850012345671').toString().trim();
-    let upcZpl = '';
-    if(/^\d{12}$/.test(rawUpc)){
-      let sum = 0;
-      for(let i=0; i<11; i++){
-        sum += parseInt(rawUpc[i], 10) * (i % 2 === 0 ? 3 : 1);
-      }
-      const cd = (10 - (sum % 10)) % 10;
-      const validUpc = rawUpc.slice(0, 11) + cd;
-      upcZpl = is300 ?
-        `^FO${Math.round(40*scale)},${Math.round(208*scale)}^BY3,2,${upcH}^BUN,${upcH},Y,N,Y^FD${validUpc.slice(0, 11)}^FS` :
-        `^FO40,208^BY2,2,${upcH}^BUN,${upcH},Y,N,Y^FD${validUpc.slice(0, 11)}^FS`;
-    } else {
-      upcZpl = is300 ?
-        `^FO${Math.round(40*scale)},${Math.round(208*scale)}^BY3,2,${upcH}^BCN,${upcH},Y,N,N^FD${rawUpc}^FS` :
-        `^FO40,208^BY2,2,${upcH}^BCN,${upcH},Y,N,N^FD${rawUpc}^FS`;
-    }
-
-    let lotBarZpl = '';
-    if(customLayout.showLotBar && lote){
-      const lh = Math.round(customLayout.lotH * (is300 ? 1.55 : 1.0));
-      lotBarZpl = is300 ?
-        `^FX LOT Code 128 Barcode ^FS\n^FO${Math.round(40*scale)},${Math.round(296*scale)}^BY3,2,${lh}^BCN,${lh},N,N,N^FD${lote}^FS\n^FO${Math.round(40*scale)},${Math.round(344*scale)}^A0N,22,22^FB${Math.round(220*scale)},1,0,C^FD${lote}^FS` :
-        `^FX LOT Code 128 Barcode ^FS\n^FO40,296^BY2,2,${lh}^BCN,${lh},N,N,N^FD${lote}^FS\n^FO40,338^A0N,16,16^FB220,1,0,C^FD${lote}^FS`;
-    }
-
-    const metaXOff = customLayout.metaX || 0;
-    const metaYOff = customLayout.metaY || 0;
-    const metaXOff_300 = Math.round(metaXOff * scale);
-    const metaYOff_300 = Math.round(metaYOff * scale);
-
-    let upZpl = '';
-    if(customLayout.showUP){
-      upZpl = is300 ?
-        `^FO${Math.round(260*scale) + metaXOff_300},${Math.round(284*scale) + metaYOff_300}^A0N,24,24^FD${rec.unidad || ''} [${rec.codigoUP || ''}]^FS` :
-        `^FO${260 + metaXOff},${284 + metaYOff}^A0N,16,16^FD${rec.unidad || ''} [${rec.codigoUP || ''}]^FS`;
-    }
-
-    let distZpl = '';
-    if(customLayout.showDist){
-      const dist = rec.distribuido || 'The Fruitist Company, Los Angeles, CA 90067';
-      distZpl = is300 ?
-        `^FO${Math.round(260*scale) + metaXOff_300},${Math.round(306*scale) + metaYOff_300}^A0N,22,22^FDDistributed By ${dist}^FS` :
-        `^FO${260 + metaXOff},${306 + metaYOff}^A0N,15,15^FDDistributed By ${dist}^FS`;
-    }
-
-    // Separator line (OMITTED by default!)
-    let titleSepZpl = '';
-    if(customLayout.showTitleLine){
-      titleSepZpl = is300 ?
-        `^FO${Math.round(40*scale)},${Math.round(156*scale)}^GB${Math.round(732*scale)},3,3^FS` :
-        `^FO40,156^GB732,2,2^FS`;
-    }
-
-    // Global Label Shift (shifts all elements together as a unified set)
+    // Global Label Shift (Hardware Zebra Offset + User Calibración Global)
     const globalX = customLayout.globalX || 0;
     const globalY = customLayout.globalY || 0;
-    const globalX_203 = Math.round(globalX * 1.35);
-    const globalY_203 = Math.round(globalY * 1.35);
-    const globalX_300 = Math.round(globalX_203 * scale);
-    const globalY_300 = Math.round(globalY_203 * scale);
+    const totalShiftX = Math.round((parseInt(zCfg.offsetX, 10) || 0) * S) + Math.round(globalX * 1.35 * S);
+    const totalShiftY = Math.round((parseInt(zCfg.offsetY, 10) || 0) * S) + Math.round(globalY * 1.35 * S);
 
-    const totalShiftX_203 = (zCfg.offsetX != 0 ? zCfg.offsetX : 0) + globalX_203;
-    const totalShiftY_203 = (zCfg.offsetY != 0 ? zCfg.offsetY : 0) + globalY_203;
-    const totalShiftX_300 = Math.round((zCfg.offsetX != 0 ? zCfg.offsetX : 0) * scale) + globalX_300;
-    const totalShiftY_300 = Math.round((zCfg.offsetY != 0 ? zCfg.offsetY : 0) * scale) + globalY_300;
-
-    // Hardware parameters
-    const darknessCmd = `~SD${String(Math.min(30, Math.max(0, zCfg.darkness))).padStart(2, '0')}`;
-    const speedCmd = `^PR${zCfg.speed},${zCfg.speed}`;
-    const shiftCmd = (totalShiftX_203 != 0) ? `^LS${totalShiftX_203}` : '';
-    const topCmd = (totalShiftY_203 != 0) ? `^LT${totalShiftY_203}` : '';
-    const shiftCmd_300 = (totalShiftX_300 != 0) ? `^LS${totalShiftX_300}` : '';
-    const topCmd_300 = (totalShiftY_300 != 0) ? `^LT${totalShiftY_300}` : '';
-    const orientCmd = (zCfg.orientation === 'I') ? `^POI` : `^PON`;
+    // Hardware Thermal Clarity Commands
+    const clampedDark = Math.min(30, Math.max(0, (zCfg.darkness !== undefined ? parseInt(zCfg.darkness, 10) : 22)));
+    const clampedSpeed = Math.max(2, Math.min(6, parseInt(zCfg.speed, 10) || 3));
+    const darknessCmd = `~SD${String(clampedDark).padStart(2, '0')}`;
+    const speedCmd = `^PR${clampedSpeed},${clampedSpeed},${clampedSpeed}`;
+    const mediaCmd = (zCfg.mediaMode === 'D' || zCfg.mediaMode === 'T') ? `^MT${zCfg.mediaMode}` : '';
+    const shiftCmd = (totalShiftX !== 0) ? `^LS${totalShiftX}` : '';
+    const topCmd = (totalShiftY !== 0) ? `^LT${totalShiftY}` : '';
+    const orientCmd = (zCfg.orientation === 'I') ? '^POI' : '^PON';
     const sensorCmd = `^MN${zCfg.sensor || 'Y'}`;
     const qtyCmd = `^PQ${copies},0,1,Y`;
 
-    // Dynamic Voice Pick Box & Font Calculations
-    const vpcXOff = customLayout.vpcX || 0;
-    const vpcYOff = customLayout.vpcY || 0;
-    const sizeXOff = customLayout.sizeX || 0;
-    const sizeYOff = customLayout.sizeY || 0;
-    const packdateXOff = customLayout.packdateX || 0;
-    const packdateYOff = customLayout.packdateY || 0;
-    const vpcBoxH_203 = Math.round((customLayout.vpcBoxH || 80) * 1.35); // ~108 dots
-    const vpcBoxX_203 = Math.round(650 + vpcXOff);
-    const vpcBoxY_203 = Math.round(234 + vpcYOff);
-    const vpcSmH_203 = Math.max(16, Math.round((customLayout.vpcSmSize || 24) * 1.33)); // ~32 dots
-    const vpcLgH_203 = Math.max(30, Math.round((customLayout.vpcLgSize || 52) * 1.50)); // ~78 dots
-    const vpcLgW_203 = Math.max(26, Math.round(vpcLgH_203 * 0.88)); // ~68 dots
-    const vpcSmY_203 = Math.round(vpcBoxY_203 + vpcBoxH_203 - vpcSmH_203 - 10);
-    const vpcLgY_203 = Math.round(vpcBoxY_203 + Math.max(6, (vpcBoxH_203 - vpcLgH_203) / 2));
-    const vpcSmX_203 = Math.round(vpcBoxX_203 + 8);
-    const vpcLgX_203 = Math.round(vpcBoxX_203 + 46);
+    // ---- 1. TOP GS1-128 BARCODE (Dynamically Centered with ANSI Grade A Quiet Zones) ----
+    const gs1RawData = `01${cleanGtin}13${dateYYMMDD}10${cleanLote}`;
+    const gs1Modules = estimateCode128Modules(gs1RawData, true);
+    let gs1By = is300 ? 3 : 2;
+    const maxGs1Width = pw - px(36);
+    while(gs1By > 1 && (gs1Modules * gs1By) > maxGs1Width){
+      gs1By--;
+    }
+    const gs1BarWidth = gs1Modules * gs1By;
+    const gs1X = Math.max(px(18), Math.round((pw - gs1BarWidth) / 2));
+    const gs1Y = px(10);
+    const gs1H = Math.min(px(72), Math.max(px(40), Math.round((customLayout.gs1H || 44) * (isCrisp ? 1.20 : 1.12) * S)));
 
-    // 300 DPI Voice Pick Scaled Coordinates
-    const vpcBoxX_300 = Math.round(vpcBoxX_203 * scale);
-    const vpcBoxY_300 = Math.round(vpcBoxY_203 * scale);
-    const vpcBoxW_300 = Math.round(122 * scale);
-    const vpcBoxH_300 = Math.round(vpcBoxH_203 * scale);
-    const vpcSmH_300 = Math.round(vpcSmH_203 * scale);
-    const vpcLgH_300 = Math.round(vpcLgH_203 * scale);
-    const vpcLgW_300 = Math.round(vpcLgW_203 * scale);
-    const vpcSmX_300 = Math.round(vpcSmX_203 * scale);
-    const vpcSmY_300 = Math.round(vpcBoxY_300 + vpcBoxH_300 - vpcSmH_300 - (12 * scale));
-    const vpcLgX_300 = Math.round(vpcLgX_203 * scale);
-    const vpcLgY_300 = Math.round(vpcBoxY_300 + Math.max(8, (vpcBoxH_300 - vpcLgH_300) / 2));
-    const sizeXOff_300 = Math.round(sizeXOff * scale);
-    const sizeYOff_300 = Math.round(sizeYOff * scale);
-    const packdateXOff_300 = Math.round(packdateXOff * scale);
-    const packdateYOff_300 = Math.round(packdateYOff * scale);
-    const sizePt = customLayout.sizeSize || 13;
-    const sizeLblH_203 = Math.max(10, Math.round(sizePt * 1.15));
-    const sizeValH_203 = Math.max(12, Math.round(sizePt * 1.30));
-    const sizeLblH_300 = Math.round(sizeLblH_203 * scale);
-    const sizeValH_300 = Math.round(sizeValH_203 * scale);
+    const gs1TxtY = gs1Y + gs1H + px(5);
+    const gs1TxtH = px(isCrisp ? 21 : 19);
+    const gs1TxtW = Math.round(gs1TxtH * 0.90);
+    const gs1HumanReadable = `(01)${cleanGtin}(13)${dateYYMMDD}(10)${cleanLote}`;
 
-    let zpl = '';
-    if(!is300){
-      // 203 DPI (Standard ZT411)
-      zpl = `${darknessCmd}
+    // ---- 2. PRODUCT TITLES (Respecting customLayout sizes, zero vertical collision) ----
+    const t1H = Math.max(px(24), Math.min(px(40), Math.round((customLayout.title1Size || 18) * 1.78 * S)));
+    const t1W = Math.round(t1H * 0.94);
+    const t1Y = gs1TxtY + gs1TxtH + px(3);
+
+    const t2H = Math.max(px(17), Math.min(px(28), Math.round((customLayout.title2Size || 13.5) * 1.64 * S)));
+    const t2W = Math.round(t2H * 0.92);
+    const t2Y = t1Y + t1H + px(2);
+
+    const sepY = t2Y + t2H + px(3);
+    const titleSepZpl = customLayout.showTitleLine
+      ? `^FO${px(18)},${sepY}^GB${pw - px(36)},${px(2)},${px(2)}^FS`
+      : '';
+
+    const bodyStartY = Math.min(px(164), sepY + (customLayout.showTitleLine ? px(6) : px(3)));
+
+    // ---- 3. THREE-COLUMN GEOMETRY (Strict Non-Overlapping Zones + Clean Gutters) ----
+    const leftX = px(18);
+    const leftW = px(228);
+    const centerX = px(256);
+    const centerW = px(382);
+    const rightX = px(646);
+    const rightW = px(148);
+
+    // ---- 3A. LEFT COLUMN: ORIGIN + UPC-A + LOT CODE 128 ----
+    let leftCurY = bodyStartY;
+    let originZpl = '';
+    if(customLayout.showOrigin){
+      const oSize = customLayout.originSize || 11;
+      const oXOff = Math.round((customLayout.originX || 0) * S);
+      const oYOff = Math.round((customLayout.originY || 0) * S);
+      const enH = Math.max(px(15), Math.min(px(24), Math.round(oSize * 1.70 * S)));
+      const enW = Math.round(enH * 0.90);
+      const frH = Math.max(px(13), Math.round(enH * 0.86));
+      const frW = Math.round(frH * 0.90);
+
+      let enTxt = sanitizeZplText(names.originEn);
+      let frTxt = sanitizeZplText(names.originFr);
+      if(customLayout.originCustomText && customLayout.originCustomText.trim()){
+        const parts = customLayout.originCustomText.split(/\s*[\/\n]\s*/);
+        enTxt = sanitizeZplText(parts[0] || names.originEn);
+        frTxt = sanitizeZplText(parts[1] || '');
+      }
+
+      const ox = leftX + oXOff;
+      const oy1 = leftCurY + oYOff;
+      if(frTxt){
+        const oy2 = oy1 + enH + px(2);
+        originZpl = `^FO${ox},${oy1}^A0N,${enH},${enW}^FB${leftW},1,0,C^FD${enTxt}^FS\n^FO${ox},${oy2}^A0N,${frH},${frW}^FB${leftW},1,0,C^FD${frTxt}^FS`;
+        leftCurY += enH + frH + px(7);
+      } else {
+        originZpl = `^FO${ox},${oy1}^A0N,${enH},${enW}^FB${leftW},1,0,C^FD${enTxt}^FS`;
+        leftCurY += enH + px(6);
+      }
+    }
+
+    // UPC-A / EAN-13 Barcode (Centered cleanly in Left Column)
+    const rawUpc = String(rec.ean12_13 || rec.upc || '850012345671').replace(/\D/g, '');
+    const upcH = Math.min(px(62), Math.max(px(38), Math.round((customLayout.upcH || 48) * 1.08 * S)));
+    const upcBy = is300 ? 3 : 2;
+    let upcZpl = '';
+    if(/^\d{12}$/.test(rawUpc)){
+      let sum = 0;
+      for(let i = 0; i < 11; i++){
+        sum += parseInt(rawUpc[i], 10) * (i % 2 === 0 ? 3 : 1);
+      }
+      const cd = (10 - (sum % 10)) % 10;
+      const validUpc11 = rawUpc.slice(0, 11);
+      const upcBarW = 95 * upcBy;
+      const upcX = Math.max(leftX + px(12), leftX + Math.round((leftW - upcBarW) / 2));
+      upcZpl = `^FO${upcX},${leftCurY}^BY${upcBy},2,${upcH}^BUN,${upcH},Y,N,Y^FD${validUpc11}^FS`;
+      leftCurY += upcH + px(24);
+    } else if(/^\d{13}$/.test(rawUpc)){
+      const eanBarW = 95 * upcBy;
+      const eanX = Math.max(leftX + px(12), leftX + Math.round((leftW - eanBarW) / 2));
+      upcZpl = `^FO${eanX},${leftCurY}^BY${upcBy},2,${upcH}^BEN,${upcH},Y,N^FD${rawUpc.slice(0, 12)}^FS`;
+      leftCurY += upcH + px(24);
+    } else if(rawUpc){
+      const fallbackMods = estimateCode128Modules(rawUpc, false);
+      const fbBy = (fallbackMods * upcBy <= leftW - px(8)) ? upcBy : 1;
+      const fbX = leftX + Math.max(px(4), Math.round((leftW - fallbackMods * fbBy) / 2));
+      upcZpl = `^FO${fbX},${leftCurY}^BY${fbBy},2,${upcH}^BCN,${upcH},Y,N,N,A^FD${rawUpc}^FS`;
+      leftCurY += upcH + px(24);
+    }
+
+    // LOT Code 128 Barcode (Auto-Subset Mode A, Strictly Fitted in Left Column -> ZERO Overlap)
+    let lotBarZpl = '';
+    if(customLayout.showLotBar && cleanLote){
+      const lotModules = estimateCode128Modules(cleanLote, false);
+      let lotBy = is300 ? 2 : 2;
+      while(lotBy > 1 && (lotModules * lotBy) > (leftW - px(8))){
+        lotBy--;
+      }
+      const lotBarW = lotModules * lotBy;
+      const lotX = leftX + Math.max(px(4), Math.round((leftW - lotBarW) / 2));
+      const maxLotY = ll - px(62);
+      const lotY = Math.min(maxLotY, Math.max(leftCurY + px(4), px(304)));
+      const lotH = Math.min(px(46), Math.max(px(28), Math.round((customLayout.lotH || 32) * 1.12 * S)));
+      const lotTxtY = Math.min(ll - px(22), lotY + lotH + px(4));
+      const lotTxtH = px(isCrisp ? 19 : 17);
+      const lotTxtW = Math.round(lotTxtH * 0.90);
+      lotBarZpl = `^FX --- LOT CODE 128 BARCODE --- ^FS\n^FO${lotX},${lotY}^BY${lotBy},2,${lotH}^BCN,${lotH},N,N,N,A^FD${cleanLote}^FS\n^FO${leftX},${lotTxtY}^A0N,${lotTxtH},${lotTxtW}^FB${leftW},1,0,C^FD${cleanLote}^FS`;
+    }
+
+    // ---- 3B. CENTER COLUMN: TRACEABILITY METADATA (^FB Word-Wrap + Dynamic Y-Stack) ----
+    const metaXOff = Math.round((customLayout.metaX || 0) * S);
+    const metaYOff = Math.round((customLayout.metaY || 0) * S);
+    const baseMetaH = Math.max(px(16), Math.min(px(23), Math.round((customLayout.metaSize || 9.5) * (isCrisp ? 1.98 : 1.82) * S)));
+    const baseMetaW = Math.round(baseMetaH * 0.86);
+    const secMetaH = Math.max(px(15), Math.round(baseMetaH * 0.89));
+    const secMetaW = Math.round(secMetaH * 0.84);
+
+    const metaBlocks = [];
+    let metaCurY = bodyStartY + px(2) + metaYOff;
+    const maxMetaBottomY = ll - px(12);
+
+    const addMetaBlock = (rawText, isSecondary = false, maxLines = 2) => {
+      const txt = sanitizeZplText(rawText);
+      if(!txt || metaCurY >= maxMetaBottomY) return;
+      const h = isSecondary ? secMetaH : baseMetaH;
+      const w = isSecondary ? secMetaW : baseMetaW;
+      const avgCharW = Math.max(px(6), w * 0.50);
+      const charsPerLine = Math.max(24, Math.floor(centerW / avgCharW));
+      const estLines = Math.min(maxLines, Math.max(1, Math.ceil(txt.length / charsPerLine)));
+      const lineSpacing = px(2);
+      metaBlocks.push(`^FO${centerX + metaXOff},${metaCurY}^A0N,${h},${w}^FB${centerW},${maxLines},${lineSpacing},L,0^FD${txt}^FS`);
+      metaCurY += estLines * (h + lineSpacing) + px(3);
+    };
+
+    if(customLayout.showCountry !== false) addMetaBlock('Exporting Country: Mexico', false, 1);
+    if(customLayout.showMuni !== false) addMetaBlock(`Municipality / State: ${rec.paisMuni || 'Tala, Jalisco'}`, false, 2);
+    if(customLayout.showGgn !== false) addMetaBlock(`GGN: ${rec.ggn || '4063651782738'}`, false, 1);
+    if(customLayout.showFda !== false) addMetaBlock(`FDA: ${rec.fda || '18543627422'}`, false, 1);
+    if(customLayout.showExporter !== false){
+      addMetaBlock(`Exporter: ${rec.exportador || rec.empresa || 'AGSOLO S.A.P.I. DE C.V.'}`, false, 2);
+      addMetaBlock(rec.direccion || 'Antiguo Camino Santa Ines Mazatepec KM3, Santa Ines Mazatepec, Tala, Jalisco', true, 3);
+    }
+    if(customLayout.showUP){
+      addMetaBlock(`UP: ${rec.unidad || ''} [${rec.codigoUP || ''}]`, false, 1);
+    }
+    if(customLayout.showDist){
+      const dist = rec.distribuido || 'The Fruitist Company, Los Angeles, CA 90067';
+      addMetaBlock(`Distributed By ${dist}`, true, 2);
+    }
+
+    // ---- 3C. RIGHT COLUMN: SIZE + PACK DATE + VOICE PICK CODE ----
+    const sizeXOff = Math.round((customLayout.sizeX || 0) * S);
+    const sizeYOff = Math.round((customLayout.sizeY || 0) * S);
+    const packdateXOff = Math.round((customLayout.packdateX || 0) * S);
+    const packdateYOff = Math.round((customLayout.packdateY || 0) * S);
+    const vpcXOff = Math.round((customLayout.vpcX || 0) * S);
+    const vpcYOff = Math.round((customLayout.vpcY || 0) * S);
+    const borderThick = px(3);
+
+    let rightCurY = bodyStartY;
+    let sizeZpl = '';
+    if(customLayout.showSize !== false){
+      const sizePt = customLayout.sizeSize || 13;
+      const sizeLblH = Math.max(px(15), Math.round(sizePt * 1.32 * S));
+      const sizeLblW = Math.round(sizeLblH * 0.90);
+      const sizeValH = Math.max(px(18), Math.round(sizePt * 1.48 * S));
+      const sizeValW = Math.round(sizeValH * 0.90);
+      const boxH = Math.max(px(26), sizeValH + px(8));
+      const boxW = Math.min(px(86), Math.max(px(50), px(18) + (sizeVal.length * Math.round(sizeValW * 0.65))));
+      const lblW = px(54);
+      const groupW = lblW + px(6) + boxW;
+      const groupX = rightX + Math.max(0, Math.round((rightW - groupW) / 2)) + sizeXOff;
+      const sy = rightCurY + sizeYOff;
+      sizeZpl = `^FO${groupX},${sy + Math.round((boxH - sizeLblH) / 2)}^A0N,${sizeLblH},${sizeLblW}^FDSIZE:^FS
+^FO${groupX + lblW + px(4)},${sy}^GB${boxW},${boxH},${borderThick}^FS
+^FO${groupX + lblW + px(4)},${sy + Math.round((boxH - sizeValH) / 2) + px(1)}^A0N,${sizeValH},${sizeValW}^FB${boxW},1,0,C^FD${sizeVal}^FS`;
+      rightCurY += boxH + px(6);
+    }
+
+    let packDateZpl = '';
+    if(customLayout.showPackDate !== false){
+      const pdLblH = px(16);
+      const pdLblW = Math.round(pdLblH * 0.90);
+      const pdValH = Math.max(px(20), Math.min(px(28), Math.round((customLayout.packdateSize || 13.5) * 1.65 * S)));
+      const pdValW = Math.round(pdValH * 0.88);
+      const pdBoxH = Math.max(px(30), pdValH + px(10));
+      const pdy = rightCurY + packdateYOff;
+      const pdx = rightX + packdateXOff;
+      packDateZpl = `^FO${pdx},${pdy}^A0N,${pdLblH},${pdLblW}^FB${rightW},1,0,C^FDPack Date:^FS
+^FO${pdx},${pdy + pdLblH + px(2)}^GB${rightW},${pdBoxH},${borderThick}^FS
+^FO${pdx},${pdy + pdLblH + px(2) + Math.round((pdBoxH - pdValH) / 2) + px(1)}^A0N,${pdValH},${pdValW}^FB${rightW},1,0,C^FD${dateUS}^FS`;
+      rightCurY += pdLblH + pdBoxH + px(10);
+    }
+
+    // Voice Pick Code Solid Black Box with Ultra-Crisp Reverse Print (^FR)
+    const vpcBoxW = rightW;
+    const rawVpcBoxH = Math.round((customLayout.vpcBoxH || 76) * 1.42 * S);
+    const maxAvailVpcH = Math.max(px(80), (ll - px(12)) - rightCurY);
+    const vpcBoxH = Math.min(maxAvailVpcH, Math.max(px(86), rawVpcBoxH));
+    const vpcBoxX = rightX + vpcXOff;
+    const vpcBoxY = Math.min(ll - vpcBoxH - px(10), Math.max(rightCurY, ll - vpcBoxH - px(14))) + vpcYOff;
+
+    const vpcSmH = Math.min(Math.round(vpcBoxH * 0.44), Math.max(px(26), Math.round((customLayout.vpcSmSize || 24) * 1.48 * S)));
+    const vpcSmW = Math.round(vpcSmH * 0.88);
+    const vpcLgH = Math.min(Math.round(vpcBoxH * 0.86), Math.max(px(52), Math.round((customLayout.vpcLgSize || 52) * 1.58 * S)));
+    const vpcLgW = Math.min(px(64), Math.round(vpcLgH * 0.78));
+
+    const vpcSmX = vpcBoxX + px(8);
+    const vpcSmY = vpcBoxY + vpcBoxH - vpcSmH - px(10);
+    const vpcLgZoneX = vpcBoxX + px(48);
+    const vpcLgZoneW = vpcBoxW - px(54);
+    const vpcLgY = vpcBoxY + Math.max(px(6), Math.round((vpcBoxH - vpcLgH) / 2) + px(2));
+
+    let zpl = `${darknessCmd}
 ^XA
+^CI28
+^JMA
+^MD0
+${mediaCmd}
 ${speedCmd}
 ${shiftCmd}
 ${topCmd}
 ${orientCmd}
 ${sensorCmd}
-^PW812
-^LL406
+^PW${pw}
+^LL${ll}
 ^LH0,0
 
-^FX --- GS1-128 TOP BARCODE --- ^FS
-^FO50,16^BY2,3,${gs1H}^BCN,${gs1H},N,N,N,A
-^FD>801${cleanGtin}13${dateYYMMDD}10${lote}^FS
-^FO50,70^A0N,19,19^FB712,1,0,C^FD(01)${cleanGtin}(13)${dateYYMMDD}(10)${lote}^FS
+^FX --- GS1-128 TOP BARCODE (${is300 ? '300' : '203'} DPI · ANSI A) --- ^FS
+^FO${gs1X},${gs1Y}^BY${gs1By},3,${gs1H}^BCN,${gs1H},N,N,N,A
+^FD>8${gs1RawData}^FS
+^FO${px(18)},${gs1TxtY}^A0N,${gs1TxtH},${gs1TxtW}^FB${pw - px(36)},1,0,C^FD${gs1HumanReadable}^FS
 
 ^FX --- PRODUCT TITLES --- ^FS
-^FO40,96^A0N,32,32^FB732,1,0,C^FD${names.title1}^FS
-^FO40,130^A0N,22,22^FB732,1,0,C^FD${rec.formato || ''}^FS
+^FO${px(18)},${t1Y}^A0N,${t1H},${t1W}^FB${pw - px(36)},1,0,C^FD${sanitizeZplText(names.title1)}^FS
+^FO${px(18)},${t2Y}^A0N,${t2H},${t2W}^FB${pw - px(36)},1,0,C^FD${sanitizeZplText(rec.formato || '')}^FS
 ${titleSepZpl}
 
-^FX --- LEFT COLUMN: ORIGIN & BARCODES --- ^FS
+^FX --- LEFT COLUMN: ORIGIN, UPC-A & LOT CODE 128 --- ^FS
 ${originZpl}
-
-^FX UPC-A Barcode ^FS
 ${upcZpl}
-
 ${lotBarZpl}
 
-^FX --- CENTER COLUMN: TRACEABILITY METADATA --- ^FS
-${(customLayout.showCountry !== false) ? `^FO${260 + metaXOff},${162 + metaYOff}^A0N,16,16^FDExporting Country: Mexico^FS` : ''}
-${(customLayout.showMuni !== false) ? `^FO${260 + metaXOff},${180 + metaYOff}^A0N,16,16^FDMunicipality / State: ${rec.paisMuni || 'Tala, Jalisco'}^FS` : ''}
-${(customLayout.showGgn !== false) ? `^FO${260 + metaXOff},${198 + metaYOff}^A0N,16,16^FDGGN: ${rec.ggn || '4063651782738'}^FS` : ''}
-${(customLayout.showFda !== false) ? `^FO${260 + metaXOff},${216 + metaYOff}^A0N,16,16^FDFDA: ${rec.fda || '18543627422'}^FS` : ''}
-${(customLayout.showExporter !== false) ? `^FO${260 + metaXOff},${236 + metaYOff}^A0N,16,16^FDExporter: ${rec.exportador || rec.empresa || 'AGSOLO S.A.P.I. DE C.V.'}^FS
-^FO${260 + metaXOff},${254 + metaYOff}^A0N,15,15^FD${rec.direccion || 'Antiguo Camino Santa Ines Mazatepec KM3, Santa Ines Mazatepec, Tala, Jalisco'}^FS` : ''}
-${upZpl}
-${distZpl}
+^FX --- CENTER COLUMN: TRACEABILITY METADATA (AUTO-WRAP ^FB) --- ^FS
+${metaBlocks.join('\n')}
 
 ^FX --- RIGHT COLUMN: SIZE, PACK DATE & VOICE PICK CODE --- ^FS
-${(customLayout.showSize !== false) ? `^FO${662 + sizeXOff},${154 + sizeYOff}^A0N,${sizeLblH_203},${sizeLblH_203}^FDSIZE:^FS
-^FO${712 + sizeXOff},${150 + sizeYOff}^GB42,22,2^FS
-^FO${712 + sizeXOff},${153 + sizeYOff}^A0N,${sizeValH_203},${sizeValH_203}^FB42,1,0,C^FD${sizeVal}^FS` : ''}
-${(customLayout.showPackDate !== false) ? `^FO${650 + packdateXOff},${184 + packdateYOff}^A0N,14,14^FB122,1,0,C^FDPack Date:^FS
-^FO${650 + packdateXOff},${200 + packdateYOff}^GB122,26,2^FS
-^FO${650 + packdateXOff},${205 + packdateYOff}^A0N,18,18^FB122,1,0,C^FD${dateUS}^FS` : ''}
+${sizeZpl}
+${packDateZpl}
 
-^FX Voice Pick Code (Solid Black Box with Reverse Print Text) ^FS
-^FO${vpcBoxX_203},${vpcBoxY_203}^GB122,${vpcBoxH_203},${vpcBoxH_203}^FS
-^FO${vpcSmX_203},${vpcSmY_203}^A0N,${vpcSmH_203},${vpcSmH_203}^FR^FD${vpc.small}^FS
-^FO${vpcLgX_203},${vpcLgY_203}^A0N,${vpcLgH_203},${vpcLgW_203}^FR^FD${vpc.large}^FS
+^FX --- VOICE PICK CODE (SOLID BLACK BOX + REVERSE PRINT) --- ^FS
+^FO${vpcBoxX},${vpcBoxY}^GB${vpcBoxW},${vpcBoxH},${vpcBoxH},B,${px(3)}^FS
+^FO${vpcSmX},${vpcSmY}^A0N,${vpcSmH},${vpcSmW}^FR^FD${vpc.small}^FS
+^FO${vpcLgZoneX},${vpcLgY}^A0N,${vpcLgH},${vpcLgW}^FB${vpcLgZoneW},1,0,R^FR^FD${vpc.large}^FS
 
 ${qtyCmd}
 ^XZ`;
-    } else {
-      // 300 DPI
-      zpl = `${darknessCmd}
-^XA
-${speedCmd}
-${shiftCmd_300}
-${topCmd_300}
-${orientCmd}
-${sensorCmd}
-^PW1200
-^LL600
-^LH0,0
 
-^FX --- GS1-128 TOP BARCODE (300 DPI) --- ^FS
-^FO80,24^BY3,3,${gs1H}^BCN,${gs1H},N,N,N,A
-^FD>801${cleanGtin}13${dateYYMMDD}10${lote}^FS
-^FO80,105^A0N,28,28^FB1040,1,0,C^FD(01)${cleanGtin}(13)${dateYYMMDD}(10)${lote}^FS
-
-^FX --- PRODUCT TITLES --- ^FS
-^FO60,144^A0N,46,46^FB1080,1,0,C^FD${names.title1}^FS
-^FO60,192^A0N,32,32^FB1080,1,0,C^FD${rec.formato || ''}^FS
-${titleSepZpl}
-
-^FX --- LEFT COLUMN: ORIGIN & BARCODES --- ^FS
-${originZpl}
-
-^FX UPC-A Barcode ^FS
-${upcZpl}
-
-${lotBarZpl}
-
-^FX --- CENTER COLUMN: TRACEABILITY METADATA --- ^FS
-${(customLayout.showCountry !== false) ? `^FO${380 + metaXOff_300},${240 + metaYOff_300}^A0N,24,24^FDExporting Country: Mexico^FS` : ''}
-${(customLayout.showMuni !== false) ? `^FO${380 + metaXOff_300},${267 + metaYOff_300}^A0N,24,24^FDMunicipality / State: ${rec.paisMuni || 'Tala, Jalisco'}^FS` : ''}
-${(customLayout.showGgn !== false) ? `^FO${380 + metaXOff_300},${294 + metaYOff_300}^A0N,24,24^FDGGN: ${rec.ggn || '4063651782738'}^FS` : ''}
-${(customLayout.showFda !== false) ? `^FO${380 + metaXOff_300},${321 + metaYOff_300}^A0N,24,24^FDFDA: ${rec.fda || '18543627422'}^FS` : ''}
-${(customLayout.showExporter !== false) ? `^FO${380 + metaXOff_300},${350 + metaYOff_300}^A0N,24,24^FDExporter: ${rec.exportador || rec.empresa || 'AGSOLO S.A.P.I. DE C.V.'}^FS
-^FO${380 + metaXOff_300},${376 + metaYOff_300}^A0N,22,22^FD${rec.direccion || 'Antiguo Camino Santa Ines Mazatepec KM3, Santa Ines Mazatepec, Tala, Jalisco'}^FS` : ''}
-${upZpl}
-${distZpl}
-
-^FX --- RIGHT COLUMN: SIZE, PACK DATE & VOICE PICK CODE --- ^FS
-${(customLayout.showSize !== false) ? `^FO${978 + sizeXOff_300},${224 + sizeYOff_300}^A0N,${sizeLblH_300},${sizeLblH_300}^FDSIZE:^FS
-^FO${1052 + sizeXOff_300},${218 + sizeYOff_300}^GB64,32,3^FS
-^FO${1052 + sizeXOff_300},${222 + sizeYOff_300}^A0N,${sizeValH_300},${sizeValH_300}^FB64,1,0,C^FD${sizeVal}^FS` : ''}
-${(customLayout.showPackDate !== false) ? `^FO${960 + packdateXOff_300},${270 + packdateYOff_300}^A0N,20,20^FB180,1,0,C^FDPack Date:^FS
-^FO${960 + packdateXOff_300},${294 + packdateYOff_300}^GB180,38,3^FS
-^FO${960 + packdateXOff_300},${300 + packdateYOff_300}^A0N,26,26^FB180,1,0,C^FD${dateUS}^FS` : ''}
-
-^FX Voice Pick Code ^FS
-^FO${vpcBoxX_300},${vpcBoxY_300}^GB${vpcBoxW_300},${vpcBoxH_300},${vpcBoxH_300}^FS
-^FO${vpcSmX_300},${vpcSmY_300}^A0N,${vpcSmH_300},${vpcSmH_300}^FR^FD${vpc.small}^FS
-^FO${vpcLgX_300},${vpcLgY_300}^A0N,${vpcLgH_300},${vpcLgW_300}^FR^FD${vpc.large}^FS
-
-${qtyCmd}
-^XZ`;
-    }
-
-    zpl = zpl.replace(/\n\s*\n\s*\n/g, '\n\n').trim();
+    zpl = zpl.replace(/\n{3,}/g, '\n\n').replace(/^\s*$/gm, '').replace(/\n\^FX/g, '\n\n^FX').trim();
     if($('zpl-output')) $('zpl-output').value = zpl;
     return zpl;
   }
@@ -12823,21 +13102,43 @@ ${qtyCmd}
   }
 
   async function executePrintJob(qty, customMethod = null){
-    const state = currentState();
-    const rec = (state && state.rec) ? state.rec : SAMPLE_FALLBACK_RECORD;
     const activePrn = getActivePrinter();
     let method = customMethod || ($('sel-print-method') ? $('sel-print-method').value : 'auto');
 
     if(method === 'auto'){
-      if(activePrn && activePrn.connType === 'windows-driver') method = 'browser-print';
-      else if(activePrn && activePrn.connType === 'web-serial') method = 'web-serial';
+      if(activePrn && activePrn.connType === 'web-serial') method = 'web-serial';
       else if(activePrn && activePrn.connType === 'network-raw') method = 'network-raw';
+      else if(activePrn && activePrn.connType === 'zebra-browserprint') method = 'zebra-direct';
+      else if(isLocalhostExeEnvironment() && activePrn && isZebraLikePrinter(activePrn)) method = 'windows-raw-zpl';
       else method = 'browser-print';
     }
 
     if(method === 'zebra-file'){
       const zpl = generateZPL(qty);
       downloadZplFile(zpl);
+      return;
+    }
+
+    if(method === 'windows-raw-zpl'){
+      const zpl = generateZPL(qty);
+      const btn = $('btn-print');
+      const queueName = (activePrn && (activePrn.queue || activePrn.name)) ? (activePrn.queue || activePrn.name) : '';
+      try {
+        if(btn){ btn.disabled = true; btn.textContent = '⏳ Enviando ZPL Nativo...'; }
+        const res = await sendZplToLocalWindowsSpooler(zpl, queueName);
+        alert(`✅ Etiqueta PTI enviada en modo ZPL Nativo (Máxima Claridad 1:1) a:\n"${res.printer || queueName}" (${qty} etiqueta${qty > 1 ? 's' : ''}).`);
+      } catch(err){
+        // Fallback automático a Zebra Browser Print o Driver de Windows de alta nitidez 1-bit
+        try {
+          await sendZplToZebraBrowserPrint(zpl);
+          alert(`✅ Etiqueta PTI enviada vía Zebra Browser Print (${qty} etiqueta${qty > 1 ? 's' : ''}).`);
+        } catch(err2){
+          console.warn('RAW ZPL fallback a driver Windows:', err.message);
+          doWindowsPrint(qty);
+        }
+      } finally {
+        if(btn){ btn.disabled = false; btn.textContent = '🖨️ Imprimir etiqueta (4" × 2")'; }
+      }
       return;
     }
 
@@ -12858,7 +13159,7 @@ ${qtyCmd}
       return;
     }
 
-    // Default: zebra-direct via Zebra Browser Print
+    // Default: zebra-direct via Zebra Browser Print (with native RAW ZPL fallback on desktop .exe)
     const zpl = generateZPL(qty);
     const btn = $('btn-print');
     try {
@@ -12866,6 +13167,13 @@ ${qtyCmd}
       await sendZplToZebraBrowserPrint(zpl);
       alert(`✅ Comando ZPL enviado con éxito a la impresora "${activePrn ? activePrn.name : 'Zebra'}" (${qty} etiqueta${qty > 1 ? 's' : ''}).`);
     } catch(err){
+      if(isLocalhostExeEnvironment() && activePrn && isZebraLikePrinter(activePrn)){
+        try {
+          const rawRes = await sendZplToLocalWindowsSpooler(zpl, activePrn.queue || activePrn.name);
+          alert(`✅ Etiqueta PTI enviada en ZPL Nativo directo a "${rawRes.printer || activePrn.name}" (${qty} etiqueta${qty > 1 ? 's' : ''}).`);
+          return;
+        } catch(rawErr){}
+      }
       const fallback = confirm(`Zebra Browser Print no respondió en este equipo (${err.message}).\n\n¿Deseas abrir el diálogo de impresión con el Driver de Windows (${activePrn ? activePrn.name : 'Predeterminada'})?\n(Pulsa Cancelar si prefieres descargar el archivo .ZPL)`);
       if(fallback){
         doWindowsPrint(qty);
@@ -13075,6 +13383,15 @@ ${qtyCmd}
     zebraConfig.speed = prevSpeed;
 
     if(prn.connType === 'windows-driver'){
+      if(isLocalhostExeEnvironment() && isZebraLikePrinter(prn)){
+        try {
+          const res = await sendZplToLocalWindowsSpooler(diagZpl, prn.queue || prn.name);
+          alert(`✅ Etiqueta de prueba de nitidez enviada en ZPL Nativo RAW a "${res.printer || prn.name}".`);
+          return;
+        } catch(rawErr){
+          console.warn('Test RAW fallback a Driver Windows:', rawErr.message);
+        }
+      }
       renderDiagnosticTestLabel(prn);
       window.print();
     } else if(prn.connType === 'zebra-browserprint'){
@@ -13403,12 +13720,53 @@ ${qtyCmd}
     if(modal) modal.classList.remove('active');
   }
 
-  function renderDetectedPrinters(){
+  async function renderDetectedPrinters(){
     const container = $('detected-printers-container');
     if(!container) return;
     container.innerHTML = '';
 
+    let combinedTemplates = [];
+    if(isLocalhostExeEnvironment()){
+      try {
+        const ctrl = new AbortController();
+        const tid = setTimeout(() => ctrl.abort(), 1200);
+        const res = await fetch('/api/printers', { cache: 'no-store', signal: ctrl.signal });
+        clearTimeout(tid);
+        if(res && res.ok){
+          const payload = await res.json();
+          if(payload && Array.isArray(payload.printers)){
+            payload.printers.forEach(wp => {
+              const pName = String(wp.name || '').trim();
+              if(!pName) return;
+              const isZb = /zebra|zdesigner|zt\d|zd\d|gk\d|gx\d|gc\d|zq\d|zpl|tlp/i.test(pName);
+              const is300 = /300\s*dpi/i.test(pName);
+              combinedTemplates.push({
+                name: pName,
+                connType: 'windows-driver',
+                queue: pName,
+                model: isZb ? 'Impresora Térmica Zebra (ZPL RAW)' : 'Impresora Instalada en Windows',
+                port: wp.isDefault ? 'Windows Predeterminada' : 'Cola Windows Local',
+                dpi: is300 ? 300 : 203,
+                darkness: isZb ? 22 : 18,
+                speed: isZb ? 3 : 4,
+                location: 'Detectada en este equipo',
+                status: isZb ? '⚡ ZPL Directo RAW (Máxima Claridad 1:1)' : 'Driver Windows Activo',
+                badge: wp.isDefault ? '⭐ Predeterminada Windows' : (isZb ? '⚡ Zebra ZPL RAW' : '🪟 Windows'),
+                badgeColor: isZb ? '#10b981' : '#0ea5e9'
+              });
+            });
+          }
+        }
+      } catch(e){}
+    }
+
     SYSTEM_DETECTED_TEMPLATES.forEach(tpl => {
+      if(!combinedTemplates.some(x => x.queue.toLowerCase() === tpl.queue.toLowerCase())){
+        combinedTemplates.push(tpl);
+      }
+    });
+
+    combinedTemplates.forEach(tpl => {
       const alreadyAdded = systemPrinters.some(p => p.queue === tpl.queue || p.name === tpl.name);
       const item = document.createElement('div');
       item.className = 'detected-printer-item';

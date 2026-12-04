@@ -1,4 +1,4 @@
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 
 $RootDir = Split-Path -Parent $PSScriptRoot
 $InstallerDir = $PSScriptRoot
@@ -165,6 +165,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
+using System.Drawing.Printing;
 using System.IO;
 using System.IO.Compression;
 using System.Net;
@@ -174,6 +175,7 @@ using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text;
 using System.Threading;
+using System.Web.Script.Serialization;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
@@ -181,11 +183,202 @@ using Microsoft.Win32;
 [assembly: AssemblyDescription("Sistema Operativo de Emision y Trazabilidad PTI 4x2 - Agrovision Mexico")]
 [assembly: AssemblyCompany("Agrovision Mexico")]
 [assembly: AssemblyProduct("PTI Packing AGV")]
-[assembly: AssemblyVersion("2.6.0.0")]
-[assembly: AssemblyFileVersion("2.6.0.0")]
+[assembly: AssemblyVersion("2.7.0.0")]
+[assembly: AssemblyFileVersion("2.7.0.0")]
 
 namespace PtiPackingAgv
 {
+    static class Win32RawPrinterHelper
+    {
+        [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+        public class DOCINFOA
+        {
+            [MarshalAs(UnmanagedType.LPWStr)] public string pDocName;
+            [MarshalAs(UnmanagedType.LPWStr)] public string pOutputFile;
+            [MarshalAs(UnmanagedType.LPWStr)] public string pDataType;
+        }
+
+        [DllImport("winspool.drv", EntryPoint = "OpenPrinterW", SetLastError = true, CharSet = CharSet.Unicode, ExactSpelling = true, CallingConvention = CallingConvention.StdCall)]
+        private static extern bool OpenPrinter(string szPrinter, out IntPtr hPrinter, IntPtr pd);
+
+        [DllImport("winspool.drv", EntryPoint = "ClosePrinter", SetLastError = true, ExactSpelling = true, CallingConvention = CallingConvention.StdCall)]
+        private static extern bool ClosePrinter(IntPtr hPrinter);
+
+        [DllImport("winspool.drv", EntryPoint = "StartDocPrinterW", SetLastError = true, CharSet = CharSet.Unicode, ExactSpelling = true, CallingConvention = CallingConvention.StdCall)]
+        private static extern bool StartDocPrinter(IntPtr hPrinter, int level, [In, MarshalAs(UnmanagedType.LPStruct)] DOCINFOA di);
+
+        [DllImport("winspool.drv", EntryPoint = "EndDocPrinter", SetLastError = true, ExactSpelling = true, CallingConvention = CallingConvention.StdCall)]
+        private static extern bool EndDocPrinter(IntPtr hPrinter);
+
+        [DllImport("winspool.drv", EntryPoint = "StartPagePrinter", SetLastError = true, ExactSpelling = true, CallingConvention = CallingConvention.StdCall)]
+        private static extern bool StartPagePrinter(IntPtr hPrinter);
+
+        [DllImport("winspool.drv", EntryPoint = "EndPagePrinter", SetLastError = true, ExactSpelling = true, CallingConvention = CallingConvention.StdCall)]
+        private static extern bool EndPagePrinter(IntPtr hPrinter);
+
+        [DllImport("winspool.drv", EntryPoint = "WritePrinter", SetLastError = true, ExactSpelling = true, CallingConvention = CallingConvention.StdCall)]
+        private static extern bool WritePrinter(IntPtr hPrinter, IntPtr pBytes, int dwCount, out int dwWritten);
+
+        public static string ResolveTargetZebraPrinter(string requestedName)
+        {
+            string req = (requestedName ?? "").Trim();
+            List<string> installed = new List<string>();
+            try
+            {
+                foreach (string p in PrinterSettings.InstalledPrinters)
+                {
+                    if (!string.IsNullOrEmpty(p)) installed.Add(p);
+                }
+            }
+            catch { }
+
+            if (!string.IsNullOrEmpty(req))
+            {
+                foreach (string p in installed)
+                {
+                    if (string.Equals(p, req, StringComparison.OrdinalIgnoreCase))
+                        return p;
+                }
+                foreach (string p in installed)
+                {
+                    if (p.IndexOf(req, StringComparison.OrdinalIgnoreCase) >= 0)
+                        return p;
+                }
+            }
+
+            // Buscar impresora predeterminada si es Zebra/ZDesigner
+            try
+            {
+                PrinterSettings ps = new PrinterSettings();
+                string defName = ps.PrinterName ?? "";
+                if (!string.IsNullOrEmpty(defName) && IsZebraName(defName))
+                    return defName;
+            }
+            catch { }
+
+            // Fallback: primera impresora Zebra/ZDesigner instalada
+            foreach (string p in installed)
+            {
+                if (IsZebraName(p))
+                    return p;
+            }
+
+            return req;
+        }
+
+        private static bool IsZebraName(string name)
+        {
+            if (string.IsNullOrEmpty(name)) return false;
+            string l = name.ToLowerInvariant();
+            return l.Contains("zebra") || l.Contains("zdesigner") || l.Contains("zpl") || l.Contains("zt4") || l.Contains("zd4") || l.Contains("gk420") || l.Contains("tlp");
+        }
+
+        public static string GetInstalledPrintersJson()
+        {
+            string defaultPrinter = "";
+            try
+            {
+                PrinterSettings ps = new PrinterSettings();
+                defaultPrinter = ps.PrinterName ?? "";
+            }
+            catch { }
+
+            List<Dictionary<string, object>> list = new List<Dictionary<string, object>>();
+            try
+            {
+                foreach (string p in PrinterSettings.InstalledPrinters)
+                {
+                    if (string.IsNullOrEmpty(p)) continue;
+                    Dictionary<string, object> item = new Dictionary<string, object>();
+                    item["name"] = p;
+                    item["isDefault"] = string.Equals(p, defaultPrinter, StringComparison.OrdinalIgnoreCase);
+                    item["isZebra"] = IsZebraName(p);
+                    list.Add(item);
+                }
+            }
+            catch { }
+
+            Dictionary<string, object> root = new Dictionary<string, object>();
+            root["ok"] = true;
+            root["defaultPrinter"] = defaultPrinter;
+            root["printers"] = list;
+            return new JavaScriptSerializer().Serialize(root);
+        }
+
+        public static bool SendRawStringToPrinter(string printerName, string zplPayload, out string resolvedPrinter, out string errorMessage)
+        {
+            resolvedPrinter = ResolveTargetZebraPrinter(printerName);
+            errorMessage = "";
+            if (string.IsNullOrEmpty(resolvedPrinter))
+            {
+                errorMessage = "No se encontro ninguna impresora Zebra/ZDesigner instalada en Windows.";
+                return false;
+            }
+
+            byte[] bytes = Encoding.UTF8.GetBytes(zplPayload ?? "");
+            IntPtr hPrinter = IntPtr.Zero;
+            IntPtr pUnmanagedBytes = IntPtr.Zero;
+
+            try
+            {
+                if (!OpenPrinter(resolvedPrinter, out hPrinter, IntPtr.Zero))
+                {
+                    errorMessage = "No se pudo abrir la cola de impresora '" + resolvedPrinter + "' (Win32 Error " + Marshal.GetLastWin32Error() + ").";
+                    return false;
+                }
+
+                DOCINFOA di = new DOCINFOA();
+                di.pDocName = "PTI Packing AGV - Etiqueta ZPL";
+                di.pDataType = "RAW";
+
+                if (!StartDocPrinter(hPrinter, 1, di))
+                {
+                    errorMessage = "StartDocPrinter fallo (Win32 Error " + Marshal.GetLastWin32Error() + ").";
+                    return false;
+                }
+
+                try
+                {
+                    if (!StartPagePrinter(hPrinter))
+                    {
+                        errorMessage = "StartPagePrinter fallo (Win32 Error " + Marshal.GetLastWin32Error() + ").";
+                        return false;
+                    }
+
+                    try
+                    {
+                        pUnmanagedBytes = Marshal.AllocCoTaskMem(bytes.Length);
+                        Marshal.Copy(bytes, 0, pUnmanagedBytes, bytes.Length);
+                        int written = 0;
+                        if (!WritePrinter(hPrinter, pUnmanagedBytes, bytes.Length, out written) || written <= 0)
+                        {
+                            errorMessage = "WritePrinter fallo (Win32 Error " + Marshal.GetLastWin32Error() + ").";
+                            return false;
+                        }
+                        return true;
+                    }
+                    finally
+                    {
+                        EndPagePrinter(hPrinter);
+                    }
+                }
+                finally
+                {
+                    EndDocPrinter(hPrinter);
+                }
+            }
+            catch (Exception ex)
+            {
+                errorMessage = ex.Message;
+                return false;
+            }
+            finally
+            {
+                if (pUnmanagedBytes != IntPtr.Zero) Marshal.FreeCoTaskMem(pUnmanagedBytes);
+                if (hPrinter != IntPtr.Zero) ClosePrinter(hPrinter);
+            }
+        }
+    }
     static class Win32IconHelper
     {
         private const uint WM_SETICON = 0x0080;
@@ -609,24 +802,62 @@ namespace PtiPackingAgv
             _lastActivity = DateTime.UtcNow;
             using (TcpClient client = (TcpClient)obj)
             using (NetworkStream stream = client.GetStream())
-            using (StreamReader reader = new StreamReader(stream, Encoding.UTF8, false, 4096, true))
             {
                 try
                 {
-                    string requestLine = reader.ReadLine();
-                    if (string.IsNullOrEmpty(requestLine)) return;
+                    stream.ReadTimeout = 5000;
+                    // Leer cabeceras HTTP en bytes exactos hasta \r\n\r\n
+                    MemoryStream headerBuf = new MemoryStream();
+                    byte[] tmp = new byte[4096];
+                    int headerEndIdx = -1;
+                    byte[] allRead = null;
+
+                    while (headerBuf.Length < 65536)
+                    {
+                        int n = stream.Read(tmp, 0, tmp.Length);
+                        if (n <= 0) break;
+                        headerBuf.Write(tmp, 0, n);
+                        allRead = headerBuf.ToArray();
+                        headerEndIdx = FindHeaderEnd(allRead);
+                        if (headerEndIdx >= 0) break;
+                    }
+
+                    if (headerEndIdx < 0 || allRead == null) return;
+
+                    string headerStr = Encoding.ASCII.GetString(allRead, 0, headerEndIdx);
+                    string[] headerLines = headerStr.Split(new string[] { "\r\n" }, StringSplitOptions.None);
+                    if (headerLines.Length == 0 || string.IsNullOrEmpty(headerLines[0])) return;
 
                     int contentLength = 0;
-                    string line;
-                    while (!string.IsNullOrEmpty(line = reader.ReadLine()))
+                    for (int i = 1; i < headerLines.Length; i++)
                     {
-                        if (line.StartsWith("Content-Length:", StringComparison.OrdinalIgnoreCase))
+                        if (headerLines[i].StartsWith("Content-Length:", StringComparison.OrdinalIgnoreCase))
                         {
-                            int.TryParse(line.Substring(15).Trim(), out contentLength);
+                            int.TryParse(headerLines[i].Substring(15).Trim(), out contentLength);
                         }
                     }
 
-                    string[] parts = requestLine.Split(' ');
+                    int bodyStart = headerEndIdx + 4;
+                    string bodyText = "";
+                    if (contentLength > 0 && contentLength < 5 * 1024 * 1024)
+                    {
+                        byte[] bodyBytes = new byte[contentLength];
+                        int alreadyHave = Math.Min(contentLength, Math.Max(0, allRead.Length - bodyStart));
+                        if (alreadyHave > 0)
+                        {
+                            Buffer.BlockCopy(allRead, bodyStart, bodyBytes, 0, alreadyHave);
+                        }
+                        int offset = alreadyHave;
+                        while (offset < contentLength)
+                        {
+                            int r = stream.Read(bodyBytes, offset, contentLength - offset);
+                            if (r <= 0) break;
+                            offset += r;
+                        }
+                        bodyText = Encoding.UTF8.GetString(bodyBytes, 0, offset);
+                    }
+
+                    string[] parts = headerLines[0].Split(' ');
                     if (parts.Length < 2) return;
 
                     string method = parts[0].ToUpperInvariant();
@@ -643,21 +874,52 @@ namespace PtiPackingAgv
                         return;
                     }
 
+                    if (rawPath.Equals("/api/printers", StringComparison.OrdinalIgnoreCase))
+                    {
+                        string json = Win32RawPrinterHelper.GetInstalledPrintersJson();
+                        byte[] jsonBytes = Encoding.UTF8.GetBytes(json);
+                        WriteHeader(stream, "200 OK", "application/json; charset=utf-8", jsonBytes.Length);
+                        stream.Write(jsonBytes, 0, jsonBytes.Length);
+                        return;
+                    }
+
+                    if (rawPath.Equals("/api/print-raw-zpl", StringComparison.OrdinalIgnoreCase) && method == "POST")
+                    {
+                        JavaScriptSerializer ser = new JavaScriptSerializer();
+                        Dictionary<string, object> resp = new Dictionary<string, object>();
+                        try
+                        {
+                            Dictionary<string, object> reqObj = ser.Deserialize<Dictionary<string, object>>(bodyText);
+                            string reqPrinter = (reqObj != null && reqObj.ContainsKey("printerName") && reqObj["printerName"] != null) ? reqObj["printerName"].ToString() : "";
+                            string zplPayload = (reqObj != null && reqObj.ContainsKey("zpl") && reqObj["zpl"] != null) ? reqObj["zpl"].ToString() : "";
+                            string resolvedName;
+                            string errMsg;
+                            bool ok = Win32RawPrinterHelper.SendRawStringToPrinter(reqPrinter, zplPayload, out resolvedName, out errMsg);
+                            resp["ok"] = ok;
+                            resp["printer"] = resolvedName;
+                            if (!ok) resp["error"] = errMsg;
+                            byte[] respBytes = Encoding.UTF8.GetBytes(ser.Serialize(resp));
+                            WriteHeader(stream, ok ? "200 OK" : "500 Internal Server Error", "application/json; charset=utf-8", respBytes.Length);
+                            stream.Write(respBytes, 0, respBytes.Length);
+                            return;
+                        }
+                        catch (Exception ex)
+                        {
+                            resp["ok"] = false;
+                            resp["error"] = ex.Message;
+                            byte[] errBytes = Encoding.UTF8.GetBytes(ser.Serialize(resp));
+                            WriteHeader(stream, "500 Internal Server Error", "application/json; charset=utf-8", errBytes.Length);
+                            stream.Write(errBytes, 0, errBytes.Length);
+                            return;
+                        }
+                    }
+
                     if (rawPath.Equals("/api/license-state", StringComparison.OrdinalIgnoreCase))
                     {
                         string licFile = Path.Combine(_webRoot, "system_licenses.json");
-                        if (method == "POST" && contentLength > 0 && contentLength < 5 * 1024 * 1024)
+                        if (method == "POST" && !string.IsNullOrEmpty(bodyText))
                         {
-                            char[] buf = new char[contentLength];
-                            int readTotal = 0;
-                            while (readTotal < contentLength)
-                            {
-                                int r = reader.Read(buf, readTotal, contentLength - readTotal);
-                                if (r <= 0) break;
-                                readTotal += r;
-                            }
-                            string bodyJson = new string(buf, 0, readTotal);
-                            try { File.WriteAllText(licFile, bodyJson, Encoding.UTF8); } catch { }
+                            try { File.WriteAllText(licFile, bodyText, Encoding.UTF8); } catch { }
                             byte[] okBytes = Encoding.UTF8.GetBytes("{\"ok\":true}");
                             WriteHeader(stream, "200 OK", "application/json; charset=utf-8", okBytes.Length);
                             stream.Write(okBytes, 0, okBytes.Length);
@@ -695,6 +957,16 @@ namespace PtiPackingAgv
                 }
                 catch { }
             }
+        }
+
+        private static int FindHeaderEnd(byte[] buf)
+        {
+            for (int i = 0; i <= buf.Length - 4; i++)
+            {
+                if (buf[i] == 13 && buf[i + 1] == 10 && buf[i + 2] == 13 && buf[i + 3] == 10)
+                    return i;
+            }
+            return -1;
         }
 
         private static string GetMachineInfoJson()
@@ -835,7 +1107,7 @@ $launcherExe = Join-Path $DistDir 'PTI-Packing-AGV.exe'
     /win32icon:$icoPath `
     /resource:$appPayloadZip,payload_app.zip `
     /resource:$icoPath,app.ico `
-    /r:System.dll /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll `
+    /r:System.dll /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll /r:System.Web.Extensions.dll `
     $launcherCsPath
 
 if ($LASTEXITCODE -ne 0) { throw "Error compilando PTI-Packing-AGV.exe" }
