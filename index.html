@@ -1713,11 +1713,16 @@
             </button>
           </div>
 
-          <!-- Official Campos Reference Bar (A-G) -->
+          <!-- Official Campos Reference Bar (Dynamic A-Z) -->
           <div style="margin-top:10px;border-top:1px solid var(--line);padding-top:8px;">
-            <div style="font-size:11px;color:var(--ink-dim);margin-bottom:5px;display:flex;justify-content:space-between;align-items:center;">
-              <span>Correspondencia oficial de campos (A-G):</span>
-              <span id="lbl-campo-activo-txt" style="color:var(--green-bright);font-weight:700;font-size:11px;">Campo activo: B (LUPITA)</span>
+            <div style="font-size:11px;color:var(--ink-dim);margin-bottom:5px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span id="lbl-campos-range-title">Correspondencia oficial de campos (A-G):</span>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span id="lbl-campo-activo-txt" style="color:var(--green-bright);font-weight:700;font-size:11px;">Campo activo: B (LUPITA)</span>
+                <button class="btn small ghost" id="btn-open-campos-manager" type="button" style="padding:2px 8px;font-size:10.5px;font-weight:700;border-color:#93c5fd;color:#1d4ed8;background:#eff6ff;" title="Agregar, editar o administrar Campos / Unidades de Producción">
+                  ➕ Agregar Campo
+                </button>
+              </div>
             </div>
             <div class="campos-ref-grid" id="campos-ref-container">
               <span class="campo-ref-tag" data-campo="A" title="Campo YASMINE (Letra A)"><b>A</b> YASMINE</span>
@@ -2634,6 +2639,7 @@
             <span>🔐 Control de Licencias por Clave de Activación y Límite de Cupos</span>
             <span class="pill" id="lbl-lic-quota-pill" style="background:#ecfdf5;color:#059669;border-color:#a7f3d0;font-weight:800;">1 / 5 Equipos Activos</span>
             <span class="pill" id="lbl-lic-users-active-pill" style="background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe;font-weight:800;">3 / 3 Usuarios con Licencia</span>
+            <span class="pill" id="lbl-lic-sync-status" style="background:#f8fafc;color:#475569;border-color:#cbd5e1;font-weight:700;font-size:11px;">☁️ Verificando nube...</span>
           </h2>
           <p style="font-size:12px;color:var(--ink-dim);margin:4px 0 0;">
             Limita cuántos equipos pueden ejecutar <b>PTI Packing AGV</b> simultáneamente, genera claves de activación para nuevas estaciones y bloquea o libera cupos en tiempo real.
@@ -2645,6 +2651,9 @@
             <code id="lbl-lic-this-machine-id" style="font-family:var(--mono);font-weight:800;color:#0369a1;background:#e0f2fe;padding:2px 6px;border-radius:4px;">AGV-....</code>
             <button class="btn small ghost" id="btn-copy-this-machine-id" type="button" style="padding:2px 7px;font-size:11px;" title="Copiar Hardware ID de este equipo">📋 Copiar</button>
           </div>
+          <button class="btn small ghost" id="btn-sync-licenses-now" type="button" style="font-size:11.5px;border-color:#a7f3d0;color:#047857;background:#ecfdf5;font-weight:700;" title="Sincronizar claves y equipos activos con la nube ahora">
+            🔄 Sincronizar Nube
+          </button>
           <button class="btn small ghost" id="btn-test-license-gate" type="button" style="font-size:11.5px;border-color:#93c5fd;color:#1d4ed8;background:#eff6ff;" title="Previsualizar la ventana de activación de licencia">
             🔒 Ver Pantalla de Activación
           </button>
@@ -2711,9 +2720,9 @@
             <input type="date" id="in-lic-key-exp" style="height:34px;" title="Dejar vacío para licencia permanente">
           </label>
           <div class="field" style="margin:0;">
-            <span>Clave Generada</span>
+            <span>Clave Generada (editable)</span>
             <div style="display:flex;gap:6px;">
-              <input type="text" id="in-lic-key-code" readonly style="height:34px;font-family:var(--mono);font-weight:800;color:#047857;background:#ecfdf5;border-color:#6ee7b7;text-align:center;">
+              <input type="text" id="in-lic-key-code" placeholder="AGV-2026-XXXX-XXXX" style="height:34px;font-family:var(--mono);font-weight:800;color:#047857;background:#ecfdf5;border-color:#6ee7b7;text-align:center;text-transform:uppercase;">
               <button class="btn small ghost" id="btn-regen-lic-code" type="button" style="height:34px;padding:0 9px;" title="Generar otro código aleatorio">🎲</button>
               <button class="btn small" id="btn-create-lic-key" type="button" style="height:34px;white-space:nowrap;">➕ Crear Clave</button>
             </div>
@@ -2937,11 +2946,16 @@
 
           <!-- Official Campos 1-Tap Touch Buttons -->
           <div style="margin-top:14px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-              <span style="font-size:12px;font-weight:700;color:var(--ink);">Campos Oficiales (A - G):</span>
-              <span style="font-size:11px;color:var(--ink-dim);" id="mob-lbl-campo-activo">Campo activo: B</span>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+              <span id="mob-lbl-campos-range" style="font-size:12px;font-weight:700;color:var(--ink);">Campos Oficiales (A - G):</span>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span style="font-size:11px;color:var(--ink-dim);" id="mob-lbl-campo-activo">Campo activo: B</span>
+                <button class="btn small ghost" id="mob-btn-open-campos-manager" type="button" style="padding:3px 8px;font-size:11px;font-weight:700;border-color:#93c5fd;color:#1d4ed8;background:#eff6ff;">
+                  ➕ Campo
+                </button>
+              </div>
             </div>
-            <div class="mob-campos-grid">
+            <div class="mob-campos-grid" id="mob-campos-grid">
               <button class="mob-campo-btn" type="button" data-campo="A" data-up="01" title="Campo YASMINE (Letra A)">
                 <span class="mob-campo-letter">A</span>
                 <span class="mob-campo-name">YASMINE</span>
@@ -3530,6 +3544,9 @@
         🔒 Requiere Activación de Equipo
       </span>
       <div style="display:flex;align-items:center;gap:6px;">
+        <button type="button" id="btn-lic-gate-refresh" style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:6px;padding:4px 9px;font-size:11.5px;font-weight:700;color:#047857;cursor:pointer;" title="Actualizar claves y estado de licencia desde la nube">
+          🔄 Sincronizar
+        </button>
         <button type="button" id="btn-lic-gate-switch-user" style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;padding:4px 10px;font-size:11.5px;font-weight:700;color:#334155;cursor:pointer;" title="Cerrar sesión actual o cambiar de usuario">
           🔄 Cambiar Usuario
         </button>
@@ -3697,7 +3714,7 @@
           </datalist>
         </label>
         <label class="field">
-          <span>C&oacute;digo UP / Letra de Campo (A-G) *</span>
+          <span>C&oacute;digo UP / Letra de Campo (A-Z) *</span>
           <input type="text" id="f-codigoUP" placeholder="Ej. B" maxlength="4" list="list-letras-campos" required style="font-weight:700;">
           <datalist id="list-letras-campos">
             <option value="A">A - YASMINE</option>
@@ -3773,6 +3790,107 @@
     <div class="modal-footer">
       <button class="btn ghost" id="btn-bulk-up-cancel" type="button">Cancelar</button>
       <button class="btn" id="btn-bulk-up-apply" type="button">💾 Aplicar a Seleccionados</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== MODAL: GESTIÓN DE CAMPOS / UNIDADES DE PRODUCCIÓN (UP) ===================== -->
+<div class="modal-backdrop" id="modal-campos-manager">
+  <div class="modal-card" style="max-width:780px;">
+    <div class="modal-header">
+      <h3 style="display:flex;align-items:center;gap:8px;">
+        <span>🌱 Gestión de Campos / Unidades de Producción (UP)</span>
+        <span class="pill" id="lbl-campos-total-pill" style="font-size:11px;background:#ecfdf5;color:#059669;border-color:#a7f3d0;">7 Campos</span>
+      </h3>
+      <button class="modal-close" id="btn-modal-campos-close" type="button">&times;</button>
+    </div>
+    <div class="modal-body" style="max-height:76vh;overflow-y:auto;">
+      <p style="font-size:12px;color:var(--ink-dim);margin:0 0 12px;line-height:1.45;">
+        Agrega, edita o elimina campos oficiales (letras <b>A–Z</b>). Cada campo nuevo se sincroniza en tiempo real en todos los equipos y habilita la validación automática de la <b>2ª letra</b> en el código de trazabilidad de 13 dígitos.
+      </p>
+
+      <!-- Formulario Agregar / Editar Campo -->
+      <div style="background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:14px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <strong id="lbl-campo-form-title" style="font-size:12.5px;color:var(--ink);">➕ Agregar Nuevo Campo / UP</strong>
+          <button class="btn small ghost" id="btn-campo-form-reset" type="button" style="display:none;padding:2px 8px;font-size:11px;">✕ Cancelar Edición</button>
+        </div>
+        <input type="hidden" id="in-campo-edit-orig-letra" value="">
+        <div class="row4" style="gap:10px;margin-bottom:10px;">
+          <label class="field" style="margin:0;">
+            <span>Letra de Campo (A-Z) *</span>
+            <input type="text" id="in-campo-letra" maxlength="1" placeholder="Ej. H" style="height:34px;font-family:var(--mono);font-weight:900;text-transform:uppercase;text-align:center;font-size:15px;">
+          </label>
+          <label class="field" style="margin:0;">
+            <span>Número UP *</span>
+            <input type="text" id="in-campo-up" maxlength="4" placeholder="Ej. 08" style="height:34px;font-family:var(--mono);font-weight:700;text-align:center;">
+          </label>
+          <label class="field" style="margin:0;grid-column:span 2;">
+            <span>Nombre Oficial del Campo *</span>
+            <input type="text" id="in-campo-nombre" placeholder="Ej. SANTA RITA" style="height:34px;text-transform:uppercase;font-weight:700;">
+          </label>
+        </div>
+        <div class="row3" style="gap:10px;margin-bottom:10px;">
+          <label class="field" style="margin:0;">
+            <span>Municipio / Estado *</span>
+            <input type="text" id="in-campo-muni" placeholder="Ej. TALA JALISCO" style="height:34px;text-transform:uppercase;">
+          </label>
+          <label class="field" style="margin:0;">
+            <span>Número GGN (GlobalG.A.P.)</span>
+            <input type="text" id="in-campo-ggn" placeholder="Ej. 4063651782738" style="height:34px;font-family:var(--mono);">
+          </label>
+          <label class="field" style="margin:0;">
+            <span>Registro FDA</span>
+            <input type="text" id="in-campo-fda" value="18543627422" placeholder="Ej. 18543627422" style="height:34px;font-family:var(--mono);">
+          </label>
+        </div>
+        <div class="row2" style="gap:10px;margin-bottom:10px;">
+          <label class="field" style="margin:0;">
+            <span>Razón Social Exportador</span>
+            <input type="text" id="in-campo-exportador" value="AGSOLO S.A.P.I. DE C.V." placeholder="Ej. AGSOLO S.A.P.I. DE C.V." style="height:34px;">
+          </label>
+          <label class="field" style="margin:0;">
+            <span>Alias / Nombres alternos (separados por coma)</span>
+            <input type="text" id="in-campo-alias" placeholder="Opcional, ej. STA RITA, RITA" style="height:34px;">
+          </label>
+        </div>
+        <label class="field" style="margin:0 0 10px;">
+          <span>Dirección de Exportador / UP</span>
+          <input type="text" id="in-campo-direccion" value="Antiguo Camino Santa Ines Mazatepec KM3, Santa Ines Mazatepec, Tala, Jalisco" placeholder="Dirección completa del campo o exportador" style="height:34px;">
+        </label>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <label style="font-size:11.5px;color:var(--ink);display:flex;align-items:center;gap:6px;cursor:pointer;">
+            <input type="checkbox" id="chk-campo-select-now" checked>
+            <span>Seleccionar este campo automáticamente al guardar</span>
+          </label>
+          <button class="btn small" id="btn-save-campo" type="button" style="height:34px;padding:0 14px;font-weight:800;">
+            💾 Guardar Campo
+          </button>
+        </div>
+      </div>
+
+      <!-- Tabla de Campos Registrados -->
+      <div class="db-table-wrap" style="max-height:260px;">
+        <table class="db-table">
+          <thead>
+            <tr>
+              <th style="text-align:center;">Letra</th>
+              <th style="text-align:center;">UP</th>
+              <th>Nombre Oficial</th>
+              <th>Municipio / Estado</th>
+              <th>GGN / FDA</th>
+              <th style="text-align:center;">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-campos-manager"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="modal-footer" style="justify-content:space-between;">
+      <button class="btn small ghost" id="btn-restore-default-campos" type="button" title="Restaurar cualquier campo base (A-G) faltante sin borrar tus campos personalizados">
+        🔄 Restaurar Campos Base (A-G)
+      </button>
+      <button class="btn ghost" id="btn-modal-campos-done" type="button">Cerrar</button>
     </div>
   </div>
 </div>
@@ -3935,25 +4053,505 @@
     return `${y}-${m}-${d}`;
   }
 
-  // ---------------- OFFICIAL CAMPOS (A-G) & TRACEABILITY RULES ----------------
-  const CAMPOS_OFICIALES = [
-    { letra: 'A', up: '01', nombre: 'YASMINE', alias: ['YASMINE', 'YO-MERO', 'YOMERO', 'YO MERO'], muni: 'TECHALUTA DE MONTENEGRO JALISCO', ggn: '4063651943011', fda: '18543627422' },
-    { letra: 'B', up: '02', nombre: 'LUPITA', alias: ['LUPITA'], muni: 'TALA JALISCO', ggn: '4063651782738', fda: '18543627422' },
-    { letra: 'C', up: '03', nombre: 'ANITA', alias: ['ANITA'], muni: 'TALA JALISCO', ggn: '4063651782738', fda: '18543627422' },
-    { letra: 'D', up: '04', nombre: 'SORAYA', alias: ['SORAYA', 'SOMBRA'], muni: 'TALA JALISCO', ggn: '4063651782738', fda: '18543627422' },
-    { letra: 'E', up: '05', nombre: 'OJO DE AGUA', alias: ['OJO DE AGUA', 'OJODEAGUA', 'AMEY', 'OJO AGUA'], muni: 'ESTIPAC JALISCO', ggn: '4063651943028', fda: '18543627422' },
-    { letra: 'F', up: '06', nombre: 'CENTIMETRO', alias: ['CENTIMETRO', 'CENTÍMETRO', 'CENTIM'], muni: 'TALA JALISCO', ggn: '4063651782738', fda: '18543627422' },
-    { letra: 'G', up: '07', nombre: 'LA CRUZ', alias: ['LA CRUZ', 'LACRUZ'], muni: 'TALA JALISCO', ggn: '4063651782738', fda: '18543627422' }
+  // ---------------- OFFICIAL CAMPOS (DYNAMIC A-Z) & TRACEABILITY RULES ----------------
+  const CAMPOS_STORAGE_KEY = 'pti_campos_oficiales_v1';
+  const DEFAULT_CAMPOS_OFICIALES = [
+    {
+      letra: 'A', up: '01', nombre: 'YASMINE',
+      alias: ['YASMINE', 'YO-MERO', 'YOMERO', 'YO MERO'],
+      muni: 'TECHALUTA DE MONTENEGRO JALISCO', ggn: '4063651943011', fda: '18543627422',
+      exportador: 'Agro Sol de Mexico, S. de R.L. de C.V.',
+      direccion: 'Carretera libre a Techaluta KM 44.5, Techaluta de Montenegro, Jalisco'
+    },
+    {
+      letra: 'B', up: '02', nombre: 'LUPITA',
+      alias: ['LUPITA'],
+      muni: 'TALA JALISCO', ggn: '4063651782738', fda: '18543627422',
+      exportador: 'AGSOLO S.A.P.I. DE C.V.',
+      direccion: 'Antiguo Camino Santa Ines Mazatepec KM3, Santa Ines Mazatepec, Tala, Jalisco'
+    },
+    {
+      letra: 'C', up: '03', nombre: 'ANITA',
+      alias: ['ANITA'],
+      muni: 'TALA JALISCO', ggn: '4063651782738', fda: '18543627422',
+      exportador: 'AGSOLO S.A.P.I. DE C.V.',
+      direccion: 'Antiguo Camino Santa Ines Mazatepec KM3, Santa Ines Mazatepec, Tala, Jalisco'
+    },
+    {
+      letra: 'D', up: '04', nombre: 'SORAYA',
+      alias: ['SORAYA', 'SOMBRA'],
+      muni: 'TALA JALISCO', ggn: '4063651782738', fda: '18543627422',
+      exportador: 'AGSOLO S.A.P.I. DE C.V.',
+      direccion: 'Antiguo Camino Santa Ines Mazatepec KM3, Santa Ines Mazatepec, Tala, Jalisco'
+    },
+    {
+      letra: 'E', up: '05', nombre: 'OJO DE AGUA',
+      alias: ['OJO DE AGUA', 'OJODEAGUA', 'AMEY', 'OJO AGUA'],
+      muni: 'ESTIPAC JALISCO', ggn: '4063651943028', fda: '18543627422',
+      exportador: 'AGSOLO S.A.P.I. DE C.V.',
+      direccion: 'Carretera Santa Ines Mazatepec a Estipac KM 5.5, Estipac, Jalisco'
+    },
+    {
+      letra: 'F', up: '06', nombre: 'CENTIMETRO',
+      alias: ['CENTIMETRO', 'CENTÍMETRO', 'CENTIM'],
+      muni: 'TALA JALISCO', ggn: '4063651782738', fda: '18543627422',
+      exportador: 'AGSOLO S.A.P.I. DE C.V.',
+      direccion: 'Antiguo Camino Santa Ines Mazatepec KM3, Santa Ines Mazatepec, Tala, Jalisco'
+    },
+    {
+      letra: 'G', up: '07', nombre: 'LA CRUZ',
+      alias: ['LA CRUZ', 'LACRUZ'],
+      muni: 'TALA JALISCO', ggn: '4063651782738', fda: '18543627422',
+      exportador: 'AGSOLO S.A.P.I. DE C.V.',
+      direccion: 'Antiguo Camino Santa Ines Mazatepec KM3, Santa Ines Mazatepec, Tala, Jalisco'
+    }
   ];
 
+  function normalizeCampoEntry(raw, fallbackIdx = 0){
+    if(!raw || typeof raw !== 'object') return null;
+    const letra = String(raw.letra || '').trim().toUpperCase().replace(/[^A-Z]/g, '').slice(0, 1);
+    const nombre = String(raw.nombre || '').trim().toUpperCase();
+    if(!letra || !nombre) return null;
+    const upRaw = String(raw.up || '').trim();
+    const up = upRaw || String(fallbackIdx + 1).padStart(2, '0');
+    const rawAlias = Array.isArray(raw.alias)
+      ? raw.alias
+      : String(raw.alias || '').split(',');
+    const aliasSet = new Set([nombre]);
+    rawAlias.forEach(a => {
+      const clean = String(a || '').trim().toUpperCase();
+      if(clean) aliasSet.add(clean);
+    });
+    return {
+      letra,
+      up,
+      nombre,
+      alias: Array.from(aliasSet),
+      muni: String(raw.muni || 'TALA JALISCO').trim().toUpperCase(),
+      ggn: String(raw.ggn || '').trim(),
+      fda: String(raw.fda || '18543627422').trim(),
+      exportador: String(raw.exportador || 'AGSOLO S.A.P.I. DE C.V.').trim(),
+      direccion: String(raw.direccion || 'Antiguo Camino Santa Ines Mazatepec KM3, Santa Ines Mazatepec, Tala, Jalisco').trim()
+    };
+  }
+
+  function loadCamposOficialesLocal(){
+    try {
+      const raw = localStorage.getItem(CAMPOS_STORAGE_KEY);
+      if(raw){
+        const parsed = JSON.parse(raw);
+        if(Array.isArray(parsed) && parsed.length > 0){
+          const seen = new Set();
+          const cleaned = [];
+          parsed.forEach((item, idx) => {
+            const norm = normalizeCampoEntry(item, idx);
+            if(norm && !seen.has(norm.letra)){
+              seen.add(norm.letra);
+              cleaned.push(norm);
+            }
+          });
+          if(cleaned.length > 0){
+            cleaned.sort((a, b) => a.letra.localeCompare(b.letra));
+            return cleaned;
+          }
+        }
+      }
+    } catch(e){}
+    return DEFAULT_CAMPOS_OFICIALES.map(c => ({ ...c, alias: [...c.alias] }));
+  }
+
+  let CAMPOS_OFICIALES = loadCamposOficialesLocal();
   const MAPA_LETRA_A_CAMPO = {};
   const MAPA_NOMBRE_A_LETRA = {};
-  CAMPOS_OFICIALES.forEach(c => {
-    MAPA_LETRA_A_CAMPO[c.letra] = c.nombre;
-    c.alias.forEach(a => {
-      MAPA_NOMBRE_A_LETRA[a.toUpperCase()] = c.letra;
+  let systemCamposUnsub = null;
+
+  function saveCamposOficialesLocal(list = CAMPOS_OFICIALES){
+    try {
+      localStorage.setItem(CAMPOS_STORAGE_KEY, JSON.stringify(list));
+    } catch(e){}
+  }
+
+  function rebuildCamposMaps(){
+    Object.keys(MAPA_LETRA_A_CAMPO).forEach(k => delete MAPA_LETRA_A_CAMPO[k]);
+    Object.keys(MAPA_NOMBRE_A_LETRA).forEach(k => delete MAPA_NOMBRE_A_LETRA[k]);
+    CAMPOS_OFICIALES.sort((a, b) => a.letra.localeCompare(b.letra));
+    CAMPOS_OFICIALES.forEach(c => {
+      MAPA_LETRA_A_CAMPO[c.letra] = c.nombre;
+      MAPA_NOMBRE_A_LETRA[c.nombre.toUpperCase()] = c.letra;
+      (Array.isArray(c.alias) ? c.alias : []).forEach(a => {
+        const clean = String(a || '').trim().toUpperCase();
+        if(clean) MAPA_NOMBRE_A_LETRA[clean] = c.letra;
+      });
     });
-  });
+  }
+  rebuildCamposMaps();
+
+  function getCamposRangeLabel(){
+    if(!CAMPOS_OFICIALES.length) return 'Sin campos';
+    const first = CAMPOS_OFICIALES[0].letra;
+    const last = CAMPOS_OFICIALES[CAMPOS_OFICIALES.length - 1].letra;
+    return first === last ? first : `${first}-${last}`;
+  }
+
+  function getNextAvailableCampoSuggestion(){
+    const usedLetters = new Set(CAMPOS_OFICIALES.map(c => c.letra));
+    let nextLetter = '';
+    for(let code = 65; code <= 90; code++){
+      const ch = String.fromCharCode(code);
+      if(!usedLetters.has(ch)){ nextLetter = ch; break; }
+    }
+    let maxUpNum = 0;
+    CAMPOS_OFICIALES.forEach(c => {
+      const n = parseInt(c.up, 10);
+      if(!isNaN(n) && n > maxUpNum) maxUpNum = n;
+    });
+    const nextUp = String(Math.max(CAMPOS_OFICIALES.length + 1, maxUpNum + 1)).padStart(2, '0');
+    return { letra: nextLetter, up: nextUp };
+  }
+
+  function renderCamposUI(){
+    const rangeTxt = getCamposRangeLabel();
+    const esc = (s) => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+    // 1. Desktop Chips
+    if($('lbl-campos-range-title')){
+      $('lbl-campos-range-title').textContent = `Correspondencia oficial de campos (${rangeTxt}):`;
+    }
+    const deskContainer = $('campos-ref-container');
+    if(deskContainer){
+      deskContainer.innerHTML = CAMPOS_OFICIALES.map(c =>
+        `<span class="campo-ref-tag" data-campo="${esc(c.letra)}" title="Campo ${esc(c.nombre)} (Letra ${esc(c.letra)} · UP ${esc(c.up)})"><b>${esc(c.letra)}</b> ${esc(c.nombre)}</span>`
+      ).join('');
+    }
+
+    // 2. Mobile 1-Tap Touch Grid
+    if($('mob-lbl-campos-range')){
+      $('mob-lbl-campos-range').textContent = `Campos Oficiales (${rangeTxt}):`;
+    }
+    const mobGrid = $('mob-campos-grid') || document.querySelector('.mob-campos-grid');
+    if(mobGrid){
+      mobGrid.innerHTML = CAMPOS_OFICIALES.map(c => `
+        <button class="mob-campo-btn" type="button" data-campo="${esc(c.letra)}" data-up="${esc(c.up)}" title="Campo ${esc(c.nombre)} (Letra ${esc(c.letra)})">
+          <span class="mob-campo-letter">${esc(c.letra)}</span>
+          <span class="mob-campo-name">${esc(c.nombre)}</span>
+        </button>
+      `).join('');
+    }
+
+    // 3. Master DB Modal Datalists
+    const dlNombres = $('list-campos-oficiales');
+    if(dlNombres){
+      dlNombres.innerHTML = CAMPOS_OFICIALES.map(c => `<option value="${esc(c.nombre)}">`).join('');
+    }
+    const dlLetras = $('list-letras-campos');
+    if(dlLetras){
+      dlLetras.innerHTML = CAMPOS_OFICIALES.map(c => `<option value="${esc(c.letra)}">${esc(c.letra)} - ${esc(c.nombre)}</option>`).join('');
+    }
+
+    // 4. Bulk UP Assignment Modal
+    if($('modal-bulk-up-title')){
+      $('modal-bulk-up-title').textContent = `Asignar Unidad de Producción Masiva (${rangeTxt})`;
+    }
+    const selBulkUp = $('sel-bulk-up');
+    if(selBulkUp){
+      const prevVal = selBulkUp.value;
+      selBulkUp.innerHTML = CAMPOS_OFICIALES.map(c => {
+        const val = [c.nombre, c.letra, c.muni, c.ggn, c.fda, c.exportador, c.direccion].join('|');
+        const label = `UP [${c.letra}] ${c.nombre} — ${c.muni}${c.ggn ? ' (GGN ' + c.ggn + ')' : ''}`;
+        return `<option value="${esc(val)}">${esc(label)}</option>`;
+      }).join('');
+      if(prevVal && Array.from(selBulkUp.options).some(o => o.value === prevVal)){
+        selBulkUp.value = prevVal;
+      }
+    }
+
+    // 5. Re-highlight active campo & re-apply permissions to newly rendered chips/buttons
+    if(typeof updateLoteValidationUI === 'function' && typeof masterDb !== 'undefined'){
+      try { updateLoteValidationUI(); } catch(e){}
+    }
+    if(typeof currentUser !== 'undefined' && currentUser && typeof applyUserPermissions === 'function'){
+      try {
+        const licInfo = (typeof getSessionLicenseStatus === 'function') ? getSessionLicenseStatus(currentUser) : { licensed: true };
+        const canEdit = !!(licInfo.licensed && currentUser.permissions && currentUser.permissions.canEditLot);
+        document.querySelectorAll('.mob-campo-btn, .campo-ref-tag').forEach(btn => {
+          btn.disabled = !canEdit;
+          btn.style.opacity = canEdit ? '1' : '0.45';
+          btn.style.cursor = canEdit ? 'pointer' : 'not-allowed';
+          btn.style.pointerEvents = canEdit ? '' : 'none';
+        });
+      } catch(e){}
+    }
+
+    if($('modal-campos-manager') && $('modal-campos-manager').classList.contains('active')){
+      renderCamposManagerTable();
+    }
+  }
+
+  function pushSystemCampos(){
+    saveCamposOficialesLocal(CAMPOS_OFICIALES);
+    if(typeof firestoreDb === 'undefined' || !firestoreDb) return;
+    const uKey = (typeof getCurrentUsernameKey === 'function') ? getCurrentUsernameKey() : 'admin';
+    const updatedByUser = (uKey && uKey !== 'guest') ? uKey : 'admin';
+    firestoreDb.collection('pti_users').doc('__system_campos__').set({
+      username: '__system_campos__',
+      preferences: {
+        campos: CAMPOS_OFICIALES,
+        updatedAt: new Date().toISOString()
+      },
+      updatedBy: updatedByUser,
+      updatedAt: new Date().toISOString(),
+      lastClientId: typeof CLIENT_SESSION_ID !== 'undefined' ? CLIENT_SESSION_ID : ''
+    }).catch(err => {
+      console.warn('Error sincronizando campos oficiales en la nube:', err);
+    });
+  }
+
+  function listenToSystemCampos(){
+    if(systemCamposUnsub){ systemCamposUnsub(); systemCamposUnsub = null; }
+    if(typeof firestoreDb === 'undefined' || !firestoreDb) return;
+    systemCamposUnsub = firestoreDb.collection('pti_users').doc('__system_campos__').onSnapshot(snapshot => {
+      if(!snapshot.exists){
+        if(CAMPOS_OFICIALES.length > 0 && typeof currentUser !== 'undefined' && currentUser){
+          pushSystemCampos();
+        }
+        return;
+      }
+      const docData = snapshot.data();
+      if(!docData || !docData.preferences) return;
+      if(typeof CLIENT_SESSION_ID !== 'undefined' && docData.lastClientId === CLIENT_SESSION_ID) return;
+      const remoteList = docData.preferences.campos;
+      if(Array.isArray(remoteList) && remoteList.length > 0){
+        const seen = new Set();
+        const cleaned = [];
+        remoteList.forEach((item, idx) => {
+          const norm = normalizeCampoEntry(item, idx);
+          if(norm && !seen.has(norm.letra)){
+            seen.add(norm.letra);
+            cleaned.push(norm);
+          }
+        });
+        if(cleaned.length > 0){
+          CAMPOS_OFICIALES = cleaned;
+          saveCamposOficialesLocal(CAMPOS_OFICIALES);
+          rebuildCamposMaps();
+          renderCamposUI();
+        }
+      }
+    }, err => {
+      console.warn('Error en listener de campos oficiales:', err);
+    });
+  }
+
+  function resetCamposManagerForm(){
+    const sug = getNextAvailableCampoSuggestion();
+    if($('in-campo-edit-orig-letra')) $('in-campo-edit-orig-letra').value = '';
+    if($('lbl-campo-form-title')) $('lbl-campo-form-title').textContent = '➕ Agregar Nuevo Campo / UP';
+    if($('btn-campo-form-reset')) $('btn-campo-form-reset').style.display = 'none';
+    if($('btn-save-campo')) $('btn-save-campo').textContent = '💾 Guardar Campo';
+    if($('in-campo-letra')) $('in-campo-letra').value = sug.letra;
+    if($('in-campo-up')) $('in-campo-up').value = sug.up;
+    if($('in-campo-nombre')) $('in-campo-nombre').value = '';
+    if($('in-campo-muni')) $('in-campo-muni').value = 'TALA JALISCO';
+    if($('in-campo-ggn')) $('in-campo-ggn').value = '4063651782738';
+    if($('in-campo-fda')) $('in-campo-fda').value = '18543627422';
+    if($('in-campo-exportador')) $('in-campo-exportador').value = 'AGSOLO S.A.P.I. DE C.V.';
+    if($('in-campo-direccion')) $('in-campo-direccion').value = 'Antiguo Camino Santa Ines Mazatepec KM3, Santa Ines Mazatepec, Tala, Jalisco';
+    if($('in-campo-alias')) $('in-campo-alias').value = '';
+  }
+
+  function renderCamposManagerTable(){
+    const tbody = $('tbody-campos-manager');
+    if($('lbl-campos-total-pill')){
+      $('lbl-campos-total-pill').textContent = `${CAMPOS_OFICIALES.length} Campo${CAMPOS_OFICIALES.length === 1 ? '' : 's'}`;
+    }
+    if(!tbody) return;
+    const esc = (s) => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    tbody.innerHTML = CAMPOS_OFICIALES.map(c => `
+      <tr>
+        <td style="text-align:center;">
+          <span class="pill" style="font-family:var(--mono);font-weight:900;font-size:13px;background:#e0f2fe;color:#0369a1;border-color:#bae6fd;padding:2px 9px;">${esc(c.letra)}</span>
+        </td>
+        <td style="text-align:center;font-family:var(--mono);font-weight:700;">${esc(c.up)}</td>
+        <td>
+          <b>${esc(c.nombre)}</b>
+          ${c.alias && c.alias.length > 1 ? `<div style="font-size:10px;color:var(--ink-dim);">Alias: ${esc(c.alias.filter(a => a !== c.nombre).join(', '))}</div>` : ''}
+        </td>
+        <td style="font-size:11.5px;">${esc(c.muni)}</td>
+        <td style="font-family:var(--mono);font-size:11px;">
+          <div>GGN: ${esc(c.ggn || '—')}</div>
+          <div style="color:var(--ink-dim);">FDA: ${esc(c.fda || '—')}</div>
+        </td>
+        <td style="text-align:center;white-space:nowrap;">
+          <button class="btn small ghost btn-campo-select-row" data-letra="${esc(c.letra)}" type="button" style="padding:3px 7px;font-size:11px;background:#ecfdf5;color:#047857;border-color:#a7f3d0;" title="Seleccionar este campo ahora">✓ Usar</button>
+          <button class="btn small ghost btn-campo-edit-row" data-letra="${esc(c.letra)}" type="button" style="padding:3px 7px;font-size:11px;margin-left:3px;" title="Editar datos del campo">✏️</button>
+          <button class="btn small ghost danger btn-campo-del-row" data-letra="${esc(c.letra)}" type="button" style="padding:3px 7px;font-size:11px;margin-left:3px;" title="Eliminar campo">🗑️</button>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  function openCamposManagerModal(){
+    if(typeof requireActiveLicense === 'function' && !requireActiveLicense()) return;
+    if(typeof currentUser !== 'undefined' && currentUser && currentUser.permissions && !currentUser.permissions.canEditLot && !currentUser.permissions.canManageDb){
+      alert('⛔ No tienes permiso para agregar o editar campos oficiales.');
+      return;
+    }
+    resetCamposManagerForm();
+    renderCamposManagerTable();
+    const modal = $('modal-campos-manager');
+    if(modal) modal.classList.add('active');
+    if($('in-campo-nombre')) $('in-campo-nombre').focus();
+  }
+
+  function bindCamposManagerEvents(){
+    const closeModal = () => {
+      if($('modal-campos-manager')) $('modal-campos-manager').classList.remove('active');
+    };
+    if($('btn-open-campos-manager')) $('btn-open-campos-manager').addEventListener('click', openCamposManagerModal);
+    if($('mob-btn-open-campos-manager')) $('mob-btn-open-campos-manager').addEventListener('click', openCamposManagerModal);
+    if($('btn-modal-campos-close')) $('btn-modal-campos-close').addEventListener('click', closeModal);
+    if($('btn-modal-campos-done')) $('btn-modal-campos-done').addEventListener('click', closeModal);
+    if($('btn-campo-form-reset')) $('btn-campo-form-reset').addEventListener('click', resetCamposManagerForm);
+
+    if($('in-campo-letra')){
+      $('in-campo-letra').addEventListener('input', (e) => {
+        e.target.value = e.target.value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 1);
+      });
+    }
+
+    if($('btn-save-campo')){
+      $('btn-save-campo').addEventListener('click', () => {
+        if(typeof requireActiveLicense === 'function' && !requireActiveLicense()) return;
+        const origLetra = ($('in-campo-edit-orig-letra') ? $('in-campo-edit-orig-letra').value : '').trim().toUpperCase();
+        const letra = ($('in-campo-letra') ? $('in-campo-letra').value : '').trim().toUpperCase().replace(/[^A-Z]/g, '').slice(0, 1);
+        const up = ($('in-campo-up') ? $('in-campo-up').value : '').trim();
+        const nombre = ($('in-campo-nombre') ? $('in-campo-nombre').value : '').trim().toUpperCase();
+        const muni = ($('in-campo-muni') ? $('in-campo-muni').value : '').trim().toUpperCase() || 'TALA JALISCO';
+        const ggn = ($('in-campo-ggn') ? $('in-campo-ggn').value : '').trim();
+        const fda = ($('in-campo-fda') ? $('in-campo-fda').value : '').trim() || '18543627422';
+        const exportador = ($('in-campo-exportador') ? $('in-campo-exportador').value : '').trim() || 'AGSOLO S.A.P.I. DE C.V.';
+        const direccion = ($('in-campo-direccion') ? $('in-campo-direccion').value : '').trim() || 'Antiguo Camino Santa Ines Mazatepec KM3, Santa Ines Mazatepec, Tala, Jalisco';
+        const aliasRaw = ($('in-campo-alias') ? $('in-campo-alias').value : '').trim();
+
+        if(!letra || !/^[A-Z]$/.test(letra)){
+          alert('⚠️ Ingresa una letra válida (A–Z) para identificar el campo en el código de trazabilidad.');
+          if($('in-campo-letra')) $('in-campo-letra').focus();
+          return;
+        }
+        if(!nombre){
+          alert('⚠️ Ingresa el nombre oficial del campo.');
+          if($('in-campo-nombre')) $('in-campo-nombre').focus();
+          return;
+        }
+
+        const existingConflict = CAMPOS_OFICIALES.find(c => c.letra === letra && c.letra !== origLetra);
+        if(existingConflict){
+          if(!confirm(`La letra [${letra}] ya pertenece al campo "${existingConflict.nombre}". ¿Deseas reemplazarlo por "${nombre}"?`)) return;
+          CAMPOS_OFICIALES = CAMPOS_OFICIALES.filter(c => c.letra !== letra);
+        }
+
+        const entry = normalizeCampoEntry({
+          letra,
+          up: up || getNextAvailableCampoSuggestion().up,
+          nombre,
+          alias: aliasRaw ? aliasRaw.split(',') : [nombre],
+          muni,
+          ggn,
+          fda,
+          exportador,
+          direccion
+        }, CAMPOS_OFICIALES.length);
+
+        if(origLetra){
+          CAMPOS_OFICIALES = CAMPOS_OFICIALES.filter(c => c.letra !== origLetra);
+        }
+        CAMPOS_OFICIALES.push(entry);
+        rebuildCamposMaps();
+        pushSystemCampos();
+        renderCamposUI();
+        renderCamposManagerTable();
+
+        const selectNow = $('chk-campo-select-now') ? $('chk-campo-select-now').checked : true;
+        resetCamposManagerForm();
+
+        if(selectNow && typeof selectOfficialCampo === 'function'){
+          selectOfficialCampo(entry.letra);
+        }
+        alert(`✅ Campo [${entry.letra}] ${entry.nombre} guardado correctamente y sincronizado.`);
+      });
+    }
+
+    if($('tbody-campos-manager')){
+      $('tbody-campos-manager').addEventListener('click', (e) => {
+        const btnSel = e.target.closest('.btn-campo-select-row');
+        if(btnSel){
+          const l = btnSel.dataset.letra;
+          if(typeof selectOfficialCampo === 'function') selectOfficialCampo(l);
+          closeModal();
+          return;
+        }
+        const btnEdit = e.target.closest('.btn-campo-edit-row');
+        if(btnEdit){
+          const item = CAMPOS_OFICIALES.find(c => c.letra === btnEdit.dataset.letra);
+          if(!item) return;
+          if($('in-campo-edit-orig-letra')) $('in-campo-edit-orig-letra').value = item.letra;
+          if($('lbl-campo-form-title')) $('lbl-campo-form-title').textContent = `✏️ Editando Campo [${item.letra}] ${item.nombre}`;
+          if($('btn-campo-form-reset')) $('btn-campo-form-reset').style.display = 'inline-block';
+          if($('btn-save-campo')) $('btn-save-campo').textContent = '💾 Actualizar Campo';
+          if($('in-campo-letra')) $('in-campo-letra').value = item.letra;
+          if($('in-campo-up')) $('in-campo-up').value = item.up;
+          if($('in-campo-nombre')) $('in-campo-nombre').value = item.nombre;
+          if($('in-campo-muni')) $('in-campo-muni').value = item.muni;
+          if($('in-campo-ggn')) $('in-campo-ggn').value = item.ggn;
+          if($('in-campo-fda')) $('in-campo-fda').value = item.fda;
+          if($('in-campo-exportador')) $('in-campo-exportador').value = item.exportador;
+          if($('in-campo-direccion')) $('in-campo-direccion').value = item.direccion;
+          if($('in-campo-alias')) $('in-campo-alias').value = (item.alias || []).filter(a => a !== item.nombre).join(', ');
+          if($('in-campo-nombre')) $('in-campo-nombre').focus();
+          return;
+        }
+        const btnDel = e.target.closest('.btn-campo-del-row');
+        if(btnDel){
+          if(CAMPOS_OFICIALES.length <= 1){
+            alert('⚠️ Debe permanecer al menos 1 campo registrado en el sistema.');
+            return;
+          }
+          const item = CAMPOS_OFICIALES.find(c => c.letra === btnDel.dataset.letra);
+          if(!item) return;
+          if(!confirm(`¿Eliminar el campo [${item.letra}] ${item.nombre} de la lista de campos oficiales?`)) return;
+          CAMPOS_OFICIALES = CAMPOS_OFICIALES.filter(c => c.letra !== item.letra);
+          rebuildCamposMaps();
+          pushSystemCampos();
+          renderCamposUI();
+          renderCamposManagerTable();
+          resetCamposManagerForm();
+        }
+      });
+    }
+
+    if($('btn-restore-default-campos')){
+      $('btn-restore-default-campos').addEventListener('click', () => {
+        const existingLetters = new Set(CAMPOS_OFICIALES.map(c => c.letra));
+        let added = 0;
+        DEFAULT_CAMPOS_OFICIALES.forEach(def => {
+          if(!existingLetters.has(def.letra)){
+            CAMPOS_OFICIALES.push({ ...def, alias: [...def.alias] });
+            added++;
+          }
+        });
+        if(added === 0){
+          alert('✓ Todos los campos base (A–G) ya están presentes.');
+          return;
+        }
+        rebuildCamposMaps();
+        pushSystemCampos();
+        renderCamposUI();
+        renderCamposManagerTable();
+        resetCamposManagerForm();
+        alert(`✅ Se restauraron ${added} campo(s) base (A–G).`);
+      });
+    }
+  }
 
   // Alarma sonora discreta únicamente cuando no coincide la letra en la trazabilidad
   let alarmAudioCtx = null;
@@ -6140,6 +6738,9 @@
       // 3b. Escucha en tiempo real de Licencias y Cupo de Equipos
       if(typeof listenToSystemLicenses === 'function') listenToSystemLicenses();
 
+      // 3c. Escucha en tiempo real de Campos Oficiales / Unidades de Producción
+      if(typeof listenToSystemCampos === 'function') listenToSystemCampos();
+
       // 4. Escucha en tiempo real del Historial de PTIs Guardadas
       listenToHistory();
 
@@ -7436,7 +8037,7 @@
       inp.title = p.canEditLot ? '' : (licInfo.licensed ? 'Permiso no concedido' : '🔒 Función restringida: Usuario o equipo sin licencia activa');
     });
 
-    // Deshabilitar botones táctiles y etiquetas de campo (A-G) si no hay permiso de edición o licencia
+    // Deshabilitar botones táctiles y etiquetas de campo (A-Z) si no hay permiso de edición o licencia
     document.querySelectorAll('.mob-campo-btn, .mob-size-btn, .campo-pill, .campo-ref-tag').forEach(btn => {
       btn.disabled = !p.canEditLot;
       if(!p.canEditLot){
@@ -7448,6 +8049,14 @@
         btn.style.cursor = 'pointer';
         btn.style.pointerEvents = '';
       }
+    });
+    const canManageCampos = !!(licInfo.licensed && (p.canEditLot || p.canManageDb));
+    ['btn-open-campos-manager', 'mob-btn-open-campos-manager'].forEach(id => {
+      const b = $(id);
+      if(!b) return;
+      b.disabled = !canManageCampos;
+      b.style.opacity = canManageCampos ? '1' : '0.45';
+      b.style.cursor = canManageCampos ? 'pointer' : 'not-allowed';
     });
 
     // Actualizar insignias de recuento, tabla de usuarios y panel de licencias (visible solo para "admin")
@@ -8224,7 +8833,10 @@
   function createDefaultLicenseData(){
     return {
       maxDevices: 5,
+      quotaUpdatedAt: '2026-09-04T12:00:00.000Z',
       updatedAt: '2026-09-04T12:00:00.000Z',
+      deletedKeys: {},
+      deletedDevices: {},
       deletedKeyCodes: [],
       deletedDeviceIds: [],
       keys: [
@@ -8236,6 +8848,7 @@
           expiresAt: null,
           status: 'active',
           createdAt: '2026-09-04T12:00:00.000Z',
+          updatedAt: '2026-09-04T12:00:00.000Z',
           createdBy: 'admin'
         }
       ],
@@ -8243,40 +8856,69 @@
     };
   }
 
+  function normalizeTombstoneMap(mapObj, legacyArray, fallbackIso){
+    const out = {};
+    const fb = fallbackIso || '2026-09-04T12:00:00.000Z';
+    if(mapObj && typeof mapObj === 'object' && !Array.isArray(mapObj)){
+      Object.entries(mapObj).forEach(([rawId, ts]) => {
+        const cId = cleanKeyAlnum(rawId);
+        if(!cId) return;
+        const tsStr = (typeof ts === 'string' && !isNaN(Date.parse(ts))) ? ts : fb;
+        const prevT = Date.parse(out[cId] || '') || 0;
+        const curT = Date.parse(tsStr) || 0;
+        if(curT >= prevT) out[cId] = tsStr;
+      });
+    }
+    if(Array.isArray(legacyArray)){
+      legacyArray.forEach(rawId => {
+        const cId = cleanKeyAlnum(rawId);
+        if(!cId) return;
+        if(!out[cId]) out[cId] = fb;
+      });
+    }
+    return out;
+  }
+
+  function mergeTombstoneMaps(mapA, mapB){
+    const out = { ...mapA };
+    Object.entries(mapB || {}).forEach(([cId, ts]) => {
+      const prevT = Date.parse(out[cId] || '') || 0;
+      const curT = Date.parse(ts || '') || 0;
+      if(!out[cId] || curT > prevT) out[cId] = ts;
+    });
+    return out;
+  }
+
   function mergeLicenseData(base, incoming){
     const b = (base && typeof base === 'object') ? base : createDefaultLicenseData();
     const inc = (incoming && typeof incoming === 'object') ? incoming : createDefaultLicenseData();
 
-    const deletedKeysSet = new Set([
-      ...(Array.isArray(b.deletedKeyCodes) ? b.deletedKeyCodes.map(cleanKeyAlnum) : []),
-      ...(Array.isArray(inc.deletedKeyCodes) ? inc.deletedKeyCodes.map(cleanKeyAlnum) : [])
-    ].filter(Boolean));
+    const bTombKeys = normalizeTombstoneMap(b.deletedKeys, b.deletedKeyCodes, b.updatedAt);
+    const incTombKeys = normalizeTombstoneMap(inc.deletedKeys, inc.deletedKeyCodes, inc.updatedAt);
+    const deletedKeys = mergeTombstoneMaps(bTombKeys, incTombKeys);
 
-    const deletedDevsSet = new Set([
-      ...(Array.isArray(b.deletedDeviceIds) ? b.deletedDeviceIds.map(cleanKeyAlnum) : []),
-      ...(Array.isArray(inc.deletedDeviceIds) ? inc.deletedDeviceIds.map(cleanKeyAlnum) : [])
-    ].filter(Boolean));
+    const bTombDevs = normalizeTombstoneMap(b.deletedDevices, b.deletedDeviceIds, b.updatedAt);
+    const incTombDevs = normalizeTombstoneMap(inc.deletedDevices, inc.deletedDeviceIds, inc.updatedAt);
+    const deletedDevices = mergeTombstoneMaps(bTombDevs, incTombDevs);
 
-    // Si una clave o dispositivo fue vuelto a crear/activar con fecha más reciente en base o incoming, quitarlo de eliminados
-    [...(Array.isArray(b.keys) ? b.keys : []), ...(Array.isArray(inc.keys) ? inc.keys : [])].forEach(k => {
-      if(k && k.key && k.status === 'active' && k.updatedAt){
-        deletedKeysSet.delete(cleanKeyAlnum(k.key));
-      }
-    });
-    [...(Array.isArray(b.devices) ? b.devices : []), ...(Array.isArray(inc.devices) ? inc.devices : [])].forEach(d => {
-      if(d && d.machineId && d.status === 'active' && d.activatedAt){
-        deletedDevsSet.delete(cleanKeyAlnum(d.machineId));
-      }
-    });
-
-    // Unir claves por código alfanumérico normalizado
+    // Unir claves por código alfanumérico normalizado respetando tombstones con marca de tiempo
     const keyMap = new Map();
     const addKeyToMap = (k, isFromIncoming) => {
       if(!k || !k.key) return;
       const normCode = normalizeLicenseKey(k.key);
       const cCode = cleanKeyAlnum(normCode);
       if(!cCode) return;
-      if(deletedKeysSet.has(cCode) && normCode !== DEFAULT_MASTER_KEY) return;
+
+      const kTime = Date.parse(k.updatedAt || k.createdAt || '') || 0;
+      const delTime = Date.parse(deletedKeys[cCode] || '') || 0;
+      // Si existe una eliminación igual o más reciente que la clave, respetar la eliminación (excepto la clave maestra)
+      if(delTime > 0 && kTime <= delTime && normCode !== DEFAULT_MASTER_KEY){
+        return;
+      }
+      // Si la clave fue re-creada explícitamente DESPUÉS de la eliminación, limpiar el tombstone
+      if(delTime > 0 && kTime > delTime){
+        delete deletedKeys[cCode];
+      }
 
       const existing = keyMap.get(cCode);
       if(!existing){
@@ -8286,15 +8928,21 @@
           key: normCode,
           label: k.label || (normCode === DEFAULT_MASTER_KEY ? 'Licencia Principal Planta AGV' : 'Licencia Operativa AGV'),
           maxSeats: Math.max(1, parseInt(k.maxSeats, 10) || 1),
-          status: k.status || 'active'
+          status: k.status || 'active',
+          createdAt: k.createdAt || k.updatedAt || '2026-09-04T12:00:00.000Z',
+          updatedAt: k.updatedAt || k.createdAt || '2026-09-04T12:00:00.000Z'
         });
       } else {
         const exTime = Date.parse(existing.updatedAt || existing.createdAt || '') || 0;
-        const newTime = Date.parse(k.updatedAt || k.createdAt || '') || 0;
-        const preferNew = newTime > exTime || (newTime === exTime && isFromIncoming);
+        const preferNew = kTime > exTime || (kTime === exTime && isFromIncoming);
         const chosen = preferNew ? { ...existing, ...k } : { ...k, ...existing };
         chosen.key = normCode;
-        chosen.maxSeats = Math.max(parseInt(existing.maxSeats, 10) || 1, parseInt(k.maxSeats, 10) || 1);
+        // Respetar el límite de cupos de la versión más reciente (permite aumentar y también reducir cupos)
+        chosen.maxSeats = Math.max(1, parseInt(preferNew ? k.maxSeats : existing.maxSeats, 10) || 1);
+        chosen.status = (preferNew ? k.status : existing.status) || 'active';
+        chosen.updatedAt = preferNew
+          ? (k.updatedAt || k.createdAt || existing.updatedAt)
+          : (existing.updatedAt || existing.createdAt || k.updatedAt);
         keyMap.set(cCode, chosen);
       }
     };
@@ -8302,19 +8950,28 @@
     (Array.isArray(b.keys) ? b.keys : []).forEach(k => addKeyToMap(k, false));
     (Array.isArray(inc.keys) ? inc.keys : []).forEach(k => addKeyToMap(k, true));
 
-    // Asegurar siempre la existencia de la clave maestra por defecto
+    // Asegurar siempre la existencia de la clave maestra por defecto (sin sobreescribir su maxSeats si ya existe)
     const masterAlnum = cleanKeyAlnum(DEFAULT_MASTER_KEY);
     if(!keyMap.has(masterAlnum)){
       keyMap.set(masterAlnum, createDefaultLicenseData().keys[0]);
     }
 
-    // Unir dispositivos registrados por machineId
+    // Unir dispositivos registrados por machineId respetando tombstones y autoridad de revocación
     const devMap = new Map();
     const addDevToMap = (d, isFromIncoming) => {
       if(!d || !d.machineId) return;
       const normId = normalizeLicenseKey(d.machineId);
       const cId = cleanKeyAlnum(normId);
-      if(!cId || deletedDevsSet.has(cId)) return;
+      if(!cId) return;
+
+      const dAuthTime = Date.parse(d.updatedAt || d.activatedAt || d.lastSeenAt || '') || 0;
+      const delTime = Date.parse(deletedDevices[cId] || '') || 0;
+      if(delTime > 0 && dAuthTime <= delTime){
+        return;
+      }
+      if(delTime > 0 && dAuthTime > delTime){
+        delete deletedDevices[cId];
+      }
 
       const cleanLabel = (d.label === 'Estación Principal (Auto-Registrada)')
         ? (d.hostname || 'Estación Principal AGV')
@@ -8327,16 +8984,22 @@
           label: cleanLabel,
           machineId: normId,
           licenseKey: normalizeLicenseKey(d.licenseKey || DEFAULT_MASTER_KEY),
-          status: d.status || 'active'
+          status: d.status || 'active',
+          updatedAt: d.updatedAt || d.activatedAt || d.lastSeenAt || new Date().toISOString()
         });
       } else {
-        const exTime = Date.parse(existing.lastSeenAt || existing.activatedAt || '') || 0;
-        const newTime = Date.parse(d.lastSeenAt || d.activatedAt || '') || 0;
-        const preferNew = newTime > exTime || (newTime === exTime && isFromIncoming);
+        // Comparar updatedAt/activatedAt para autoridad de estado (evita que un heartbeat re-active un equipo revocado)
+        const exAuthTime = Date.parse(existing.updatedAt || existing.activatedAt || '') || 0;
+        const newAuthTime = Date.parse(d.updatedAt || d.activatedAt || '') || 0;
+        const preferNew = newAuthTime > exAuthTime || (newAuthTime === exAuthTime && isFromIncoming);
         const chosen = preferNew ? { ...existing, ...d } : { ...d, ...existing };
         chosen.label = chosen.label === 'Estación Principal (Auto-Registrada)' ? cleanLabel : (chosen.label || cleanLabel);
         chosen.machineId = normId;
         chosen.licenseKey = normalizeLicenseKey(chosen.licenseKey || DEFAULT_MASTER_KEY);
+        // Mantener siempre el último lastSeenAt conocido sin alterar el estado autoritativo
+        const exSeen = Date.parse(existing.lastSeenAt || '') || 0;
+        const newSeen = Date.parse(d.lastSeenAt || '') || 0;
+        chosen.lastSeenAt = newSeen >= exSeen ? (d.lastSeenAt || existing.lastSeenAt) : (existing.lastSeenAt || d.lastSeenAt);
         devMap.set(cId, chosen);
       }
     };
@@ -8344,67 +9007,30 @@
     (Array.isArray(b.devices) ? b.devices : []).forEach(d => addDevToMap(d, false));
     (Array.isArray(inc.devices) ? inc.devices : []).forEach(d => addDevToMap(d, true));
 
-    // Asegurar que toda clave asociada a un equipo activo o a un usuario con licencia exista en la tabla de claves
-    Array.from(devMap.values()).forEach(dev => {
-      if(dev && dev.licenseKey){
-        const normK = normalizeLicenseKey(dev.licenseKey);
-        const cK = cleanKeyAlnum(normK);
-        if(cK && !keyMap.has(cK) && !deletedKeysSet.has(cK)){
-          keyMap.set(cK, {
-            id: 'key_' + cK,
-            key: normK,
-            label: `Licencia Activa (${dev.label || dev.hostname || dev.machineId})`,
-            maxSeats: 1,
-            expiresAt: null,
-            status: 'active',
-            createdAt: dev.activatedAt || new Date().toISOString(),
-            updatedAt: dev.lastSeenAt || new Date().toISOString(),
-            createdBy: dev.activatedBy || 'admin'
-          });
-        }
-      }
-    });
-
-    if(typeof usersDb !== 'undefined' && Array.isArray(usersDb)){
-      usersDb.forEach(u => {
-        if(u && u.hasLicense !== false && u.licenseKey){
-          const normK = normalizeLicenseKey(u.licenseKey);
-          const cK = cleanKeyAlnum(normK);
-          if(cK && !keyMap.has(cK) && !deletedKeysSet.has(cK)){
-            keyMap.set(cK, {
-              id: 'key_' + cK,
-              key: normK,
-              label: `Licencia Usuario (${u.name || u.username})`,
-              maxSeats: 1,
-              expiresAt: null,
-              status: 'active',
-              createdAt: u.createdAt || new Date().toISOString(),
-              updatedAt: new Date().toISOString(),
-              createdBy: 'admin'
-            });
-          }
-        }
-      });
-    }
-
     const mergedKeys = Array.from(keyMap.values());
     const mergedDevices = Array.from(devMap.values());
-    const activeDevs = mergedDevices.filter(d => d && d.status === 'active').length;
-    const maxD = Math.max(
+
+    // Respetar el límite global maxDevices del documento con marca de tiempo más reciente (permite aumentar y disminuir cupos)
+    const bQuotaTime = Date.parse(b.quotaUpdatedAt || b.updatedAt || '') || 0;
+    const incQuotaTime = Date.parse(inc.quotaUpdatedAt || inc.updatedAt || '') || 0;
+    const preferIncQuota = incQuotaTime >= bQuotaTime && (inc.maxDevices !== undefined && inc.maxDevices !== null);
+    const chosenMaxDevices = Math.max(
       1,
-      parseInt(b.maxDevices, 10) || 5,
-      parseInt(inc.maxDevices, 10) || 5,
-      activeDevs
+      parseInt(preferIncQuota ? inc.maxDevices : (b.maxDevices !== undefined ? b.maxDevices : inc.maxDevices), 10) || 5
     );
+    const chosenQuotaUpdatedAt = (preferIncQuota ? (inc.quotaUpdatedAt || inc.updatedAt) : (b.quotaUpdatedAt || b.updatedAt)) || new Date().toISOString();
 
     const bTime = Date.parse(b.updatedAt || '') || 0;
     const incTime = Date.parse(inc.updatedAt || '') || 0;
 
     return {
-      maxDevices: maxD,
+      maxDevices: chosenMaxDevices,
+      quotaUpdatedAt: chosenQuotaUpdatedAt,
       updatedAt: (incTime >= bTime ? inc.updatedAt : b.updatedAt) || new Date().toISOString(),
-      deletedKeyCodes: Array.from(deletedKeysSet),
-      deletedDeviceIds: Array.from(deletedDevsSet),
+      deletedKeys,
+      deletedDevices,
+      deletedKeyCodes: Object.keys(deletedKeys),
+      deletedDeviceIds: Object.keys(deletedDevices),
       keys: mergedKeys,
       devices: mergedDevices
     };
@@ -8416,7 +9042,7 @@
       if(raw){
         const parsed = JSON.parse(raw);
         if(parsed && typeof parsed === 'object'){
-          return mergeLicenseData(createDefaultLicenseData(), parsed);
+          return mergeLicenseData(parsed, parsed);
         }
       }
     } catch(e){}
@@ -8424,6 +9050,39 @@
   }
 
   let licenseData = loadSystemLicensesLocal();
+  let lastLicenseSyncMeta = { status: 'idle', timeStr: '', detail: '' };
+
+  function updateLicenseSyncBadge(status, detail = ''){
+    const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    lastLicenseSyncMeta = { status, timeStr: nowTime, detail };
+    const pill = $('lbl-lic-sync-status');
+    if(!pill) return;
+    if(status === 'synced'){
+      pill.textContent = `☁️ Sincronizado (${nowTime})`;
+      pill.style.background = '#ecfdf5';
+      pill.style.color = '#059669';
+      pill.style.borderColor = '#a7f3d0';
+      pill.title = 'Claves y licencias sincronizadas en tiempo real con la nube';
+    } else if(status === 'syncing'){
+      pill.textContent = '⏳ Sincronizando...';
+      pill.style.background = '#eff6ff';
+      pill.style.color = '#1d4ed8';
+      pill.style.borderColor = '#bfdbfe';
+      pill.title = 'Conectando con la nube de licencias...';
+    } else if(status === 'offline'){
+      pill.textContent = '⚠️ Solo Local (Sin Nube)';
+      pill.style.background = '#fffbeb';
+      pill.style.color = '#b45309';
+      pill.style.borderColor = '#fde68a';
+      pill.title = detail || 'Sin conexión a Firestore; los cambios se guardaron solo en este equipo';
+    } else if(status === 'error'){
+      pill.textContent = '❌ Error Sincronización';
+      pill.style.background = '#fef2f2';
+      pill.style.color = '#dc2626';
+      pill.style.borderColor = '#fecaca';
+      pill.title = detail || 'Error sincronizando licencias con la nube';
+    }
+  }
 
   function isLocalhostExeEnvironment(){
     const h = String(window.location.hostname || '').toLowerCase();
@@ -8449,7 +9108,7 @@
     if(!isLocalhostExeEnvironment()) return licenseData;
     try {
       const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 800);
+      const timer = setTimeout(() => ctrl.abort(), 1200);
       const res = await fetch('/api/license-state', { cache: 'no-store', signal: ctrl.signal });
       clearTimeout(timer);
       if(res && res.ok){
@@ -8465,36 +9124,40 @@
 
   async function fetchAndMergeRemoteLicensesOnce(){
     await fetchAndMergeLocalServerLicenses();
-    if(!firestoreDb) return licenseData;
+    if(!firestoreDb){
+      updateLicenseSyncBadge('offline', 'Firebase no inicializado');
+      return { data: licenseData, synced: false };
+    }
+    updateLicenseSyncBadge('syncing');
     try {
-      const [snapUserDoc, snapPlantDoc] = await Promise.race([
-        Promise.all([
-          firestoreDb.collection('pti_users').doc('__system_licenses__').get().catch(() => null),
-          firestoreDb.collection('pti_plant').doc('licenses').get().catch(() => null)
-        ]),
-        new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 1800))
+      const docRef = firestoreDb.collection('pti_users').doc('__system_licenses__');
+      const snapUserDoc = await Promise.race([
+        docRef.get({ source: 'server' }).catch(() => docRef.get()),
+        new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 4500))
       ]);
       if(snapUserDoc && snapUserDoc.exists){
         const docData = snapUserDoc.data();
         if(docData && docData.preferences){
           licenseData = mergeLicenseData(licenseData, docData.preferences);
+          saveSystemLicensesLocal(licenseData);
         }
       }
-      if(snapPlantDoc && snapPlantDoc.exists){
-        const pData = snapPlantDoc.data();
-        if(pData && (Array.isArray(pData.keys) || Array.isArray(pData.devices))){
-          licenseData = mergeLicenseData(licenseData, pData);
-        }
-      }
-      saveSystemLicensesLocal(licenseData);
-    } catch(e){}
-    return licenseData;
+      updateLicenseSyncBadge('synced');
+      return { data: licenseData, synced: true };
+    } catch(e){
+      updateLicenseSyncBadge('offline', e && e.message ? e.message : 'Timeout de red');
+      return { data: licenseData, synced: false, error: e && e.message };
+    }
   }
 
   function ensureLicenseKeyExists(rawCode, defaultLabel = 'Licencia Operativa AGV', minSeats = 1){
     const code = normalizeLicenseKey(rawCode);
     if(!code) return null;
+    const alnum = cleanKeyAlnum(code);
     if(!Array.isArray(licenseData.keys)) licenseData.keys = [];
+    if(licenseData.deletedKeys && typeof licenseData.deletedKeys === 'object'){
+      delete licenseData.deletedKeys[alnum];
+    }
     if(Array.isArray(licenseData.deletedKeyCodes)){
       licenseData.deletedKeyCodes = licenseData.deletedKeyCodes.filter(c => !isSameLicenseKey(c, code));
     }
@@ -8528,15 +9191,16 @@
     if(!currentMachineInfo || !currentMachineInfo.machineId) return;
     if(!isMasterAdminUser(currentUser)) return;
     const hwId = normalizeLicenseKey(currentMachineInfo.machineId);
-    const wasExplicitlyDeleted = Array.isArray(licenseData.deletedDeviceIds) &&
-      licenseData.deletedDeviceIds.some(id => isSameLicenseKey(id, hwId));
+    const hwAlnum = cleanKeyAlnum(hwId);
+    const wasExplicitlyDeleted = (licenseData.deletedDevices && licenseData.deletedDevices[hwAlnum]) ||
+      (Array.isArray(licenseData.deletedDeviceIds) && licenseData.deletedDeviceIds.some(id => isSameLicenseKey(id, hwId)));
     if(wasExplicitlyDeleted) return;
 
     if(!Array.isArray(licenseData.devices)) licenseData.devices = [];
     const existing = licenseData.devices.find(d => d && isSameLicenseKey(d.machineId, hwId));
     if(!existing){
       const nowIso = new Date().toISOString();
-      ensureLicenseKeyExists(DEFAULT_MASTER_KEY, 'Licencia Principal Planta AGV', Math.max(5, parseInt(licenseData.maxDevices, 10) || 5));
+      ensureLicenseKeyExists(DEFAULT_MASTER_KEY, 'Licencia Principal Planta AGV', Math.max(1, parseInt(licenseData.maxDevices, 10) || 5));
       licenseData.devices.unshift({
         machineId: hwId,
         hostname: currentMachineInfo.hostname || 'Estación Principal',
@@ -8546,6 +9210,7 @@
         label: currentMachineInfo.hostname || 'Estación Principal Admin',
         activatedBy: 'admin',
         activatedAt: nowIso,
+        updatedAt: nowIso,
         lastSeenAt: nowIso,
         currentUser: 'admin',
         status: 'active'
@@ -8629,32 +9294,38 @@
       };
     }
 
-    // Verificar clave asociada
-    const keyObj = (data.keys || []).find(k => isSameLicenseKey(k.key, dev.licenseKey));
-    if(keyObj){
-      if(keyObj.status === 'revoked'){
-        return {
-          allowed: false,
-          reason: 'key_revoked',
-          message: '⛔ La clave de licencia (' + keyObj.key + ') asociada a este equipo fue revocada por el Administrador.'
-        };
-      }
-      if(isKeyExpired(keyObj)){
-        return {
-          allowed: false,
-          reason: 'key_expired',
-          message: '⌛ La clave de licencia (' + keyObj.key + ') venció el ' + keyObj.expiresAt + '. Solicita una renovación o nueva clave.'
-        };
-      }
+    // Verificar clave asociada: si fue eliminada, revocada o vencida, bloquear el equipo
+    const keyObj = (data.keys || []).find(k => k && isSameLicenseKey(k.key, dev.licenseKey));
+    if(!keyObj){
+      return {
+        allowed: false,
+        reason: 'key_deleted',
+        message: '⛔ La clave de licencia (' + (dev.licenseKey || 'N/A') + ') asociada a este equipo fue eliminada por el Administrador. Solicita una nueva clave vigente.'
+      };
+    }
+    if(keyObj.status === 'revoked'){
+      return {
+        allowed: false,
+        reason: 'key_revoked',
+        message: '⛔ La clave de licencia (' + keyObj.key + ') asociada a este equipo fue revocada por el Administrador.'
+      };
+    }
+    if(isKeyExpired(keyObj)){
+      return {
+        allowed: false,
+        reason: 'key_expired',
+        message: '⌛ La clave de licencia (' + keyObj.key + ') venció el ' + keyObj.expiresAt + '. Solicita una renovación o nueva clave.'
+      };
     }
 
-    return { allowed: true, reason: 'ok', device: dev };
+    return { allowed: true, reason: 'ok', device: dev, keyObj };
   }
 
   function updateHeartbeatForCurrentDevice(){
     if(!licenseData || !Array.isArray(licenseData.devices)) return;
     const dev = licenseData.devices.find(d => d && isSameLicenseKey(d.machineId, currentMachineInfo.machineId));
     if(dev && dev.status === 'active'){
+      // Actualizar solo lastSeenAt (NO updatedAt) para no interferir con revocaciones del administrador
       dev.lastSeenAt = new Date().toISOString();
       dev.hostname = currentMachineInfo.hostname || dev.hostname;
       dev.platform = currentMachineInfo.platform || dev.platform;
@@ -8847,8 +9518,8 @@
         }
         if(closePreviewBtn) closePreviewBtn.style.display = (isMasterAdmin || !currentUser || isLicenseGatePreviewMode) ? 'inline-block' : 'none';
         if(badge){
-          if(status.reason === 'revoked' || status.reason === 'key_revoked'){
-            badge.textContent = '⛔ Acceso Bloqueado por Administrador';
+          if(status.reason === 'revoked' || status.reason === 'key_revoked' || status.reason === 'key_deleted'){
+            badge.textContent = status.reason === 'key_deleted' ? '⛔ Clave Eliminada por Administrador' : '⛔ Acceso Bloqueado por Administrador';
             badge.style.background = '#fef2f2';
             badge.style.color = '#dc2626';
             badge.style.borderColor = '#fecaca';
@@ -8894,145 +9565,158 @@
     alertBox.textContent = text;
   }
 
-  async function activateCurrentDeviceWithKey(rawKey, rawAlias){
+  async function activateCurrentDeviceWithKey(rawKey, rawAlias, opts = {}){
     const cleanKey = normalizeLicenseKey(rawKey);
     const alias = String(rawAlias || '').trim() || currentMachineInfo.hostname;
+    const allowAdminAutoCreate = Boolean(opts && opts.allowAdminAutoCreate && isMasterAdminUser(currentUser));
+    const btnSubmit = $('btn-submit-license-key');
+
+    const fail = (msg) => {
+      showLicenseGateMsg(msg, true);
+      return { ok: false, error: msg };
+    };
 
     if(!cleanKey){
-      showLicenseGateMsg('⚠️ Por favor ingresa una Clave de Activación.');
+      fail('⚠️ Por favor ingresa una Clave de Activación.');
       return false;
     }
 
-    // 1. Sincronizar primero desde servidor local (.exe) y Firestore para obtener claves creadas en otra sesión/pestaña
-    await fetchAndMergeRemoteLicensesOnce();
-
-    const hwId = currentMachineInfo.machineId;
-
-    // 2. Buscar la clave en licenseData.keys (comparación tolerante a guiones/espacios/minúsculas)
-    let keyObj = (licenseData.keys || []).find(k => isSameLicenseKey(k.key, cleanKey));
-
-    // 3. Si el usuario ingresó el propio Hardware ID del equipo, buscar si el equipo ya fue pre-autorizado o usar la clave maestra
-    if(!keyObj && isSameLicenseKey(cleanKey, hwId)){
-      const preDev = (licenseData.devices || []).find(d => d && isSameLicenseKey(d.machineId, hwId));
-      const targetKeyCode = (preDev && preDev.licenseKey) ? preDev.licenseKey : DEFAULT_MASTER_KEY;
-      keyObj = (licenseData.keys || []).find(k => isSameLicenseKey(k.key, targetKeyCode)) || ensureLicenseKeyExists(DEFAULT_MASTER_KEY);
+    if(btnSubmit){
+      btnSubmit.disabled = true;
+      btnSubmit.dataset.origHtml = btnSubmit.dataset.origHtml || btnSubmit.innerHTML;
+      btnSubmit.innerHTML = '<span>⏳ Verificando clave en la nube...</span>';
     }
+    showLicenseGateMsg('⏳ Consultando claves vigentes en la nube...', false);
 
-    // 4. Si la clave coincide con la que está en la caja "Clave Generada" (#in-lic-key-code) o con la clave asignada a un usuario en usersDb, o tiene formato válido AGV-YYYY-XXXX-XXXX y no fue eliminada, registrarla automáticamente
-    if(!keyObj){
-      const pendingInputCode = ($('in-lic-key-code') && $('in-lic-key-code').value) ? normalizeLicenseKey($('in-lic-key-code').value) : '';
-      const matchedUserWithKey = (usersDb || []).find(u => u && u.licenseKey && isSameLicenseKey(u.licenseKey, cleanKey));
-      const wasExplicitlyDeleted = Array.isArray(licenseData.deletedKeyCodes) && licenseData.deletedKeyCodes.some(c => isSameLicenseKey(c, cleanKey));
+    try {
+      // 1. Sincronizar primero desde servidor local (.exe) y Cloud Firestore para obtener claves recién creadas
+      await detectMachineIdentity();
+      await fetchAndMergeRemoteLicensesOnce();
 
-      if(isSameLicenseKey(cleanKey, pendingInputCode) || matchedUserWithKey || (isValidGeneratedAgvKeyFormat(cleanKey) && !wasExplicitlyDeleted)){
-        const customLabel = ($('in-lic-key-label') && $('in-lic-key-label').value.trim())
-          ? $('in-lic-key-label').value.trim()
-          : (matchedUserWithKey ? `Licencia (${matchedUserWithKey.fullName || matchedUserWithKey.username})` : `Licencia Activa (${alias})`);
-        const customSeats = Math.max(1, parseInt($('in-lic-key-seats') ? $('in-lic-key-seats').value : '1', 10) || 1);
-        keyObj = ensureLicenseKeyExists(cleanKey, customLabel, customSeats);
-        if($('in-lic-key-code') && isSameLicenseKey(cleanKey, pendingInputCode)){
-          $('in-lic-key-code').value = generateRandomLicenseCode();
-        }
+      const hwId = currentMachineInfo.machineId;
+      const keyAlnum = cleanKeyAlnum(cleanKey);
+
+      // 2. Buscar la clave EXCLUSIVAMENTE entre las claves registradas en licenseData.keys
+      let keyObj = (licenseData.keys || []).find(k => k && isSameLicenseKey(k.key, cleanKey));
+
+      // Únicamente permitir auto-creación si el propio usuario "admin" autorizó explícitamente desde su panel
+      if(!keyObj && allowAdminAutoCreate){
+        keyObj = ensureLicenseKeyExists(cleanKey, `Licencia Activa (${alias})`, 1);
       }
-    }
 
-    if(!keyObj){
-      showLicenseGateMsg('❌ La Clave de Activación ingresada no tiene un formato AGV válido ni está registrada. Verifica con el Administrador.');
-      return false;
-    }
-
-    if(keyObj.status === 'revoked'){
-      showLicenseGateMsg('⛔ Esta Clave de Activación fue revocada por el Administrador.');
-      return false;
-    }
-
-    if(isKeyExpired(keyObj)){
-      showLicenseGateMsg(`⌛ Esta Clave de Activación venció el ${keyObj.expiresAt}. Solicita una clave vigente.`);
-      return false;
-    }
-
-    if(Array.isArray(licenseData.deletedDeviceIds)){
-      licenseData.deletedDeviceIds = licenseData.deletedDeviceIds.filter(id => !isSameLicenseKey(id, hwId));
-    }
-
-    const existingDev = (licenseData.devices || []).find(d => d && isSameLicenseKey(d.machineId, hwId));
-    const isAlreadyActiveHere = existingDev && existingDev.status === 'active';
-
-    const usedInKey = (licenseData.devices || []).filter(d => d && d.status === 'active' && !isSameLicenseKey(d.machineId, hwId) && isSameLicenseKey(d.licenseKey, keyObj.key)).length;
-    const maxKeySeats = Math.max(1, parseInt(keyObj.maxSeats, 10) || 1);
-    if(usedInKey >= maxKeySeats){
-      showLicenseGateMsg(`⛔ Esta clave (${keyObj.key}) ya alcanzó su límite de ${maxKeySeats} cupo(s) asignado(s). Añade +1 cupo en el panel de Licencias.`);
-      return false;
-    }
-
-    const activeGlobal = getActiveDevicesCount(licenseData);
-    const maxGlobal = Math.max(1, parseInt(licenseData.maxDevices, 10) || 5);
-    // Si la clave tiene cupos disponibles pero el tope global era menor a la suma de equipos, ajustar el tope global para permitir el cupo válido de la clave
-    if(!isAlreadyActiveHere && activeGlobal >= maxGlobal){
-      const totalKeySeatsOffered = (licenseData.keys || []).filter(k => k && k.status === 'active').reduce((acc, k) => acc + (parseInt(k.maxSeats, 10) || 1), 0);
-      if(totalKeySeatsOffered > maxGlobal || keyObj.key !== DEFAULT_MASTER_KEY){
-        licenseData.maxDevices = activeGlobal + 1;
-      } else {
-        showLicenseGateMsg(`⛔ Límite global de cupos alcanzado (${activeGlobal} / ${maxGlobal} equipos activos). Un Administrador debe ampliar el cupo o liberar un equipo.`);
+      if(!keyObj){
+        const wasDeleted = Boolean(licenseData.deletedKeys && licenseData.deletedKeys[keyAlnum]);
+        if(wasDeleted){
+          fail(`⛔ La Clave de Activación (${cleanKey}) fue eliminada por el Administrador. Solicita una clave nueva.`);
+        } else {
+          fail(`❌ La Clave de Activación "${cleanKey}" no existe o no está registrada en la nube. Verifica que el Administrador la haya creado y guardado correctamente.`);
+        }
         return false;
       }
-    }
 
-    const nowIso = new Date().toISOString();
-    const activeUser = (currentUser && currentUser.username) ? currentUser.username : 'operador';
-
-    if(existingDev){
-      existingDev.machineId = hwId;
-      existingDev.licenseKey = keyObj.key;
-      existingDev.label = alias;
-      existingDev.hostname = currentMachineInfo.hostname;
-      existingDev.osUser = currentMachineInfo.osUser;
-      existingDev.platform = currentMachineInfo.platform;
-      existingDev.status = 'active';
-      existingDev.lastSeenAt = nowIso;
-      existingDev.activatedAt = nowIso;
-      existingDev.currentUser = activeUser;
-    } else {
-      licenseData.devices.push({
-        machineId: hwId,
-        hostname: currentMachineInfo.hostname,
-        osUser: currentMachineInfo.osUser,
-        platform: currentMachineInfo.platform,
-        licenseKey: keyObj.key,
-        label: alias,
-        activatedBy: activeUser,
-        activatedAt: nowIso,
-        lastSeenAt: nowIso,
-        currentUser: activeUser,
-        status: 'active'
-      });
-    }
-
-    // Habilitar licencia también en el usuario activo en sesión
-    if(currentUser){
-      currentUser.hasLicense = true;
-      currentUser.licenseRevokedByAdmin = false;
-      currentUser.licenseKey = keyObj.key;
-      const uInDb = (usersDb || []).find(u => u.id === currentUser.id || u.username.toLowerCase() === currentUser.username.toLowerCase());
-      if(uInDb){
-        uInDb.hasLicense = true;
-        uInDb.licenseRevokedByAdmin = false;
-        uInDb.licenseKey = keyObj.key;
+      if(keyObj.status === 'revoked'){
+        fail(`⛔ La Clave de Activación (${keyObj.key}) fue revocada por el Administrador.`);
+        return false;
       }
-      saveUsers(usersDb);
-      renderUsersTable();
-    }
 
-    licenseData.updatedAt = nowIso;
-    saveSystemLicensesLocal(licenseData);
-    pushSystemLicenses();
-    isLicenseGatePreviewMode = false;
-    showLicenseGateMsg(`✅ ¡Licencia ${keyObj.key} activada exitosamente en este equipo (${hwId})!`, false);
-    if($('in-activate-license-key')) $('in-activate-license-key').value = '';
-    setTimeout(() => {
-      enforceDeviceLicenseGate();
-    }, 450);
-    return true;
+      if(isKeyExpired(keyObj)){
+        fail(`⌛ La Clave de Activación (${keyObj.key}) venció el ${keyObj.expiresAt}. Solicita una renovación o nueva clave.`);
+        return false;
+      }
+
+      const existingDev = (licenseData.devices || []).find(d => d && isSameLicenseKey(d.machineId, hwId));
+      const isAlreadyActiveHere = Boolean(existingDev && existingDev.status === 'active');
+
+      // 3. Validar estrictamente el límite de cupos POR CLAVE (sin contar este mismo equipo si ya la tenía)
+      const usedInKey = (licenseData.devices || []).filter(d =>
+        d && d.status === 'active' && !isSameLicenseKey(d.machineId, hwId) && isSameLicenseKey(d.licenseKey, keyObj.key)
+      ).length;
+      const maxKeySeats = Math.max(1, parseInt(keyObj.maxSeats, 10) || 1);
+      if(usedInKey >= maxKeySeats){
+        fail(`⛔ La clave ${keyObj.key} ya alcanzó su límite de ${maxKeySeats} cupo(s) ocupado(s) (${usedInKey}/${maxKeySeats}). El Administrador debe ampliar los cupos de esta clave o liberar un equipo.`);
+        return false;
+      }
+
+      // 4. Validar estrictamente el límite GLOBAL de equipos activos (sin auto-ampliarlo nunca fuera del panel Admin)
+      const activeGlobal = getActiveDevicesCount(licenseData);
+      const maxGlobal = Math.max(1, parseInt(licenseData.maxDevices, 10) || 5);
+      if(!isAlreadyActiveHere && activeGlobal >= maxGlobal){
+        fail(`⛔ Límite global de cupos alcanzado (${activeGlobal} / ${maxGlobal} equipos activos). El Administrador debe aumentar el cupo global o liberar un equipo.`);
+        return false;
+      }
+
+      // 5. Registrar / actualizar equipo y limpiar tombstone previo si existía
+      const hwAlnum = cleanKeyAlnum(hwId);
+      if(licenseData.deletedDevices && typeof licenseData.deletedDevices === 'object'){
+        delete licenseData.deletedDevices[hwAlnum];
+      }
+      if(Array.isArray(licenseData.deletedDeviceIds)){
+        licenseData.deletedDeviceIds = licenseData.deletedDeviceIds.filter(id => !isSameLicenseKey(id, hwId));
+      }
+
+      const nowIso = new Date().toISOString();
+      const activeUser = (currentUser && currentUser.username) ? currentUser.username : 'operador';
+
+      if(existingDev){
+        existingDev.machineId = hwId;
+        existingDev.licenseKey = keyObj.key;
+        existingDev.label = alias;
+        existingDev.hostname = currentMachineInfo.hostname;
+        existingDev.osUser = currentMachineInfo.osUser;
+        existingDev.platform = currentMachineInfo.platform;
+        existingDev.status = 'active';
+        existingDev.activatedAt = nowIso;
+        existingDev.updatedAt = nowIso;
+        existingDev.lastSeenAt = nowIso;
+        existingDev.currentUser = activeUser;
+      } else {
+        licenseData.devices.push({
+          machineId: hwId,
+          hostname: currentMachineInfo.hostname,
+          osUser: currentMachineInfo.osUser,
+          platform: currentMachineInfo.platform,
+          licenseKey: keyObj.key,
+          label: alias,
+          activatedBy: activeUser,
+          activatedAt: nowIso,
+          updatedAt: nowIso,
+          lastSeenAt: nowIso,
+          currentUser: activeUser,
+          status: 'active'
+        });
+      }
+
+      // Habilitar licencia en el usuario activo en sesión (si no fue revocado por admin; si ingresó clave válida se reactiva)
+      if(currentUser){
+        currentUser.hasLicense = true;
+        currentUser.licenseRevokedByAdmin = false;
+        currentUser.licenseKey = keyObj.key;
+        const uInDb = (usersDb || []).find(u => u.id === currentUser.id || u.username.toLowerCase() === currentUser.username.toLowerCase());
+        if(uInDb){
+          uInDb.hasLicense = true;
+          uInDb.licenseRevokedByAdmin = false;
+          uInDb.licenseKey = keyObj.key;
+        }
+        saveUsers(usersDb);
+        renderUsersTable();
+      }
+
+      licenseData.updatedAt = nowIso;
+      saveSystemLicensesLocal(licenseData);
+      await pushSystemLicenses();
+      isLicenseGatePreviewMode = false;
+      showLicenseGateMsg(`✅ ¡Licencia ${keyObj.key} activada exitosamente en este equipo (${hwId})!`, false);
+      if($('in-activate-license-key')) $('in-activate-license-key').value = '';
+      setTimeout(() => {
+        enforceDeviceLicenseGate();
+      }, 350);
+      return true;
+    } finally {
+      if(btnSubmit){
+        btnSubmit.disabled = false;
+        if(btnSubmit.dataset.origHtml) btnSubmit.innerHTML = btnSubmit.dataset.origHtml;
+      }
+    }
   }
 
   function renderLicenseAdminUI(){
@@ -9043,11 +9727,12 @@
     const isMasterAdmin = isMasterAdminUser(currentUser);
     card.style.display = isMasterAdmin ? '' : 'none';
 
-    // Asegurar que si "admin" está activo, su equipo y todas las claves de usuarios activos estén sincronizadas en licenseData
     if(isMasterAdmin){
       ensureMasterAdminDeviceRegistered();
     }
-    licenseData = mergeLicenseData(createDefaultLicenseData(), licenseData);
+    if(lastLicenseSyncMeta && lastLicenseSyncMeta.status !== 'idle'){
+      updateLicenseSyncBadge(lastLicenseSyncMeta.status, lastLicenseSyncMeta.detail);
+    }
 
     const activeCount = getActiveDevicesCount(licenseData);
     const maxDev = Math.max(1, parseInt(licenseData.maxDevices, 10) || 5);
@@ -9102,7 +9787,7 @@
     if($('lbl-lic-this-machine-id')){
       $('lbl-lic-this-machine-id').textContent = `${currentMachineInfo.machineId} (${currentMachineInfo.hostname})`;
     }
-    if($('in-lic-key-code') && !$('in-lic-key-code').value){
+    if($('in-lic-key-code') && !$('in-lic-key-code').value && document.activeElement !== $('in-lic-key-code')){
       $('in-lic-key-code').value = generateRandomLicenseCode();
     }
 
@@ -9137,7 +9822,6 @@
         const isActive = k.status === 'active' && !expired;
         const isUsedOnThisPc = currentDev && isSameLicenseKey(currentDev.licenseKey, k.key);
 
-        // Equipos activos y usuarios vinculados a esta clave
         const activeDevsForKey = (licenseData.devices || []).filter(d => d && d.status === 'active' && isSameLicenseKey(d.licenseKey, k.key));
         const activeUsersForKey = (Array.isArray(usersDb) ? usersDb : []).filter(u =>
           u && (String(u.username || '').toLowerCase() === 'admin' || u.hasLicense !== false) &&
@@ -9169,15 +9853,16 @@
           </td>
           <td><b>${escapeHtml(k.label || 'Licencia Operativa')}</b></td>
           <td>${assignedSummaryHtml}</td>
-          <td style="text-align:center;">
-            <span class="pill" style="font-family:var(--mono);font-weight:800;${used >= maxS ? 'background:#fef3c7;color:#b45309;border-color:#fde68a;' : 'background:#ecfdf5;color:#059669;border-color:#a7f3d0;'}">${used} / ${maxS}</span>
+          <td style="text-align:center;white-space:nowrap;">
+            <button class="btn small ghost btn-lic-key-sub-seat" data-id="${escapeHtml(k.id)}" type="button" style="padding:1px 6px;font-size:11px;" title="Reducir -1 cupo a esta clave" ${maxS <= Math.max(1, used) ? 'disabled' : ''}>−</button>
+            <span class="pill" style="font-family:var(--mono);font-weight:800;margin:0 3px;${used >= maxS ? 'background:#fef3c7;color:#b45309;border-color:#fde68a;' : 'background:#ecfdf5;color:#059669;border-color:#a7f3d0;'}">${used} / ${maxS}</span>
+            <button class="btn small ghost btn-lic-key-add-seat" data-id="${escapeHtml(k.id)}" type="button" style="padding:1px 6px;font-size:11px;" title="Añadir +1 cupo a esta clave">+</button>
           </td>
           <td style="font-size:11.5px;color:var(--ink-dim);">${k.expiresAt ? '📅 ' + escapeHtml(k.expiresAt) : '♾️ Permanente'}</td>
           <td>${statusBadge}</td>
           <td style="text-align:center;white-space:nowrap;">
             <button class="btn small ghost btn-lic-use-here" data-key="${escapeHtml(k.key)}" type="button" style="padding:3px 8px;font-size:11px;background:#ecfdf5;color:#047857;border-color:#a7f3d0;font-weight:800;" title="Activar este equipo inmediatamente con esta clave">🖥️ Usar en Este PC</button>
             <button class="btn small ghost btn-lic-copy-key" data-key="${escapeHtml(k.key)}" type="button" style="padding:3px 8px;font-size:11px;margin-left:3px;" title="Copiar clave al portapapeles">📋 Copiar</button>
-            <button class="btn small ghost btn-lic-key-add-seat" data-id="${escapeHtml(k.id)}" type="button" style="padding:3px 8px;font-size:11px;margin-left:3px;" title="Añadir +1 cupo a esta clave">➕ +1 Cupo</button>
             <button class="btn small ghost btn-lic-toggle-key" data-id="${escapeHtml(k.id)}" type="button" style="padding:3px 8px;font-size:11px;margin-left:3px;">${k.status === 'active' ? '🚫 Revocar' : '✅ Activar'}</button>
             ${k.key === DEFAULT_MASTER_KEY ? '' : `<button class="btn small ghost danger btn-lic-del-key" data-id="${escapeHtml(k.id)}" type="button" style="padding:3px 8px;font-size:11px;margin-left:3px;" title="Eliminar clave">🗑️</button>`}
           </td>
@@ -9191,6 +9876,9 @@
           const ok = await activateCurrentDeviceWithKey(kVal, currentMachineInfo.hostname || 'Estación Activa');
           if(ok){
             alert(`✅ Este equipo (${currentMachineInfo.machineId}) ha quedado activado con la clave ${kVal}.`);
+          } else {
+            const alertTxt = $('lic-gate-alert') ? $('lic-gate-alert').textContent : 'No se pudo activar este equipo con esa clave.';
+            alert(alertTxt);
           }
         });
       });
@@ -9209,46 +9897,73 @@
         });
       });
 
-      tbodyKeys.querySelectorAll('.btn-lic-key-add-seat').forEach(btn => {
-        btn.addEventListener('click', () => {
+      tbodyKeys.querySelectorAll('.btn-lic-key-sub-seat').forEach(btn => {
+        btn.addEventListener('click', async () => {
           const item = (licenseData.keys || []).find(x => x.id === btn.dataset.id);
           if(!item) return;
-          item.maxSeats = (parseInt(item.maxSeats, 10) || 1) + 1;
-          item.updatedAt = new Date().toISOString();
-          if(item.maxSeats > licenseData.maxDevices){
-            licenseData.maxDevices = item.maxSeats;
+          const used = getKeyUsedSeats(item.key, licenseData);
+          const minAllowed = Math.max(1, used);
+          const cur = Math.max(1, parseInt(item.maxSeats, 10) || 1);
+          if(cur <= minAllowed){
+            alert(`⚠️ No se puede reducir por debajo de ${minAllowed} cupo(s) porque hay ${used} equipo(s) usando esta clave.`);
+            return;
           }
-          licenseData.updatedAt = new Date().toISOString();
+          const nowIso = new Date().toISOString();
+          item.maxSeats = cur - 1;
+          item.updatedAt = nowIso;
+          licenseData.updatedAt = nowIso;
           saveSystemLicensesLocal(licenseData);
-          pushSystemLicenses();
+          await pushSystemLicenses();
+          renderLicenseAdminUI();
+        });
+      });
+
+      tbodyKeys.querySelectorAll('.btn-lic-key-add-seat').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const item = (licenseData.keys || []).find(x => x.id === btn.dataset.id);
+          if(!item) return;
+          const nowIso = new Date().toISOString();
+          item.maxSeats = (parseInt(item.maxSeats, 10) || 1) + 1;
+          item.updatedAt = nowIso;
+          licenseData.updatedAt = nowIso;
+          saveSystemLicensesLocal(licenseData);
+          await pushSystemLicenses();
           renderLicenseAdminUI();
         });
       });
 
       tbodyKeys.querySelectorAll('.btn-lic-toggle-key').forEach(btn => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', async () => {
           const item = (licenseData.keys || []).find(x => x.id === btn.dataset.id);
           if(!item) return;
+          const nowIso = new Date().toISOString();
           item.status = item.status === 'active' ? 'revoked' : 'active';
-          item.updatedAt = new Date().toISOString();
-          licenseData.updatedAt = new Date().toISOString();
+          item.updatedAt = nowIso;
+          licenseData.updatedAt = nowIso;
           saveSystemLicensesLocal(licenseData);
-          pushSystemLicenses();
+          await pushSystemLicenses();
           enforceDeviceLicenseGate();
         });
       });
 
       tbodyKeys.querySelectorAll('.btn-lic-del-key').forEach(btn => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', async () => {
           const item = (licenseData.keys || []).find(x => x.id === btn.dataset.id);
           if(!item) return;
-          if(!confirm(`¿Eliminar la clave "${item.key}" (${item.label})?`)) return;
-          if(!Array.isArray(licenseData.deletedKeyCodes)) licenseData.deletedKeyCodes = [];
-          licenseData.deletedKeyCodes.push(cleanKeyAlnum(item.key));
+          const affectedDevs = getKeyUsedSeats(item.key, licenseData);
+          const extraWarn = affectedDevs > 0
+            ? `\n\n⚠️ ATENCIÓN: Hay ${affectedDevs} equipo(s) activo(s) con esta clave. Al eliminarla, esos equipos quedarán bloqueados hasta activar una clave nueva.`
+            : '';
+          if(!confirm(`¿Eliminar definitivamente la clave "${item.key}" (${item.label})?${extraWarn}`)) return;
+          const nowIso = new Date().toISOString();
+          const cAlnum = cleanKeyAlnum(item.key);
+          if(!licenseData.deletedKeys || typeof licenseData.deletedKeys !== 'object') licenseData.deletedKeys = {};
+          licenseData.deletedKeys[cAlnum] = nowIso;
+          licenseData.deletedKeyCodes = Object.keys(licenseData.deletedKeys);
           licenseData.keys = licenseData.keys.filter(x => x.id !== item.id);
-          licenseData.updatedAt = new Date().toISOString();
+          licenseData.updatedAt = nowIso;
           saveSystemLicensesLocal(licenseData);
-          pushSystemLicenses();
+          await pushSystemLicenses();
           enforceDeviceLicenseGate();
         });
       });
@@ -9266,6 +9981,8 @@
           const tr = document.createElement('tr');
           const isThisPc = isSameLicenseKey(d.machineId, currentMachineInfo.machineId);
           const isActive = d.status === 'active';
+          const linkedKey = (licenseData.keys || []).find(k => k && isSameLicenseKey(k.key, d.licenseKey));
+          const keyProblem = !linkedKey ? ' (Clave Eliminada)' : (linkedKey.status === 'revoked' ? ' (Clave Revocada)' : (isKeyExpired(linkedKey) ? ' (Clave Vencida)' : ''));
 
           let lastSeenTxt = 'Reciente';
           if(d.lastSeenAt){
@@ -9275,9 +9992,9 @@
             } catch(e){}
           }
 
-          const statusHtml = isActive
+          const statusHtml = (isActive && !keyProblem)
             ? `<span class="status-dot active"></span><b style="color:var(--green-bright);font-size:11.5px;">🟢 Licencia Activa (Con Cupo)</b>`
-            : `<span class="status-dot inactive"></span><b style="color:var(--red);font-size:11.5px;">🔴 Bloqueado / Sin Cupo</b>`;
+            : `<span class="status-dot inactive"></span><b style="color:var(--red);font-size:11.5px;">🔴 Bloqueado${escapeHtml(keyProblem || ' / Sin Cupo')}</b>`;
 
           tr.innerHTML = `
             <td>
@@ -9309,42 +10026,49 @@
         });
 
         tbodyDevs.querySelectorAll('.btn-lic-toggle-dev').forEach(btn => {
-          btn.addEventListener('click', () => {
+          btn.addEventListener('click', async () => {
             const dev = (licenseData.devices || []).find(x => isSameLicenseKey(x.machineId, btn.dataset.id));
             if(!dev) return;
+            const nowIso = new Date().toISOString();
             if(dev.status === 'active'){
               if(isSameLicenseKey(dev.machineId, currentMachineInfo.machineId)){
                 if(!confirm('⚠️ Estás a punto de bloquear ESTE MISMO equipo. ¿Deseas continuar?')) return;
               }
               dev.status = 'revoked';
-              dev.lastSeenAt = new Date().toISOString();
+              dev.updatedAt = nowIso;
+              dev.lastSeenAt = nowIso;
             } else {
               const activeGlobal = getActiveDevicesCount(licenseData);
               const maxGlobal = Math.max(1, parseInt(licenseData.maxDevices, 10) || 5);
               if(activeGlobal >= maxGlobal){
-                licenseData.maxDevices = maxGlobal + 1;
+                alert(`⛔ El límite global está lleno (${activeGlobal}/${maxGlobal}). Amplía el cupo global antes de reactivar este PC.`);
+                return;
               }
               dev.status = 'active';
-              dev.lastSeenAt = new Date().toISOString();
+              dev.updatedAt = nowIso;
+              dev.lastSeenAt = nowIso;
             }
-            licenseData.updatedAt = new Date().toISOString();
+            licenseData.updatedAt = nowIso;
             saveSystemLicensesLocal(licenseData);
-            pushSystemLicenses();
+            await pushSystemLicenses();
             enforceDeviceLicenseGate();
           });
         });
 
         tbodyDevs.querySelectorAll('.btn-lic-del-dev').forEach(btn => {
-          btn.addEventListener('click', () => {
+          btn.addEventListener('click', async () => {
             const dev = (licenseData.devices || []).find(x => isSameLicenseKey(x.machineId, btn.dataset.id));
             if(!dev) return;
             if(!confirm(`¿Eliminar el equipo "${dev.label || dev.hostname}" (${dev.machineId}) y liberar su cupo?`)) return;
-            if(!Array.isArray(licenseData.deletedDeviceIds)) licenseData.deletedDeviceIds = [];
-            licenseData.deletedDeviceIds.push(cleanKeyAlnum(dev.machineId));
+            const nowIso = new Date().toISOString();
+            const dAlnum = cleanKeyAlnum(dev.machineId);
+            if(!licenseData.deletedDevices || typeof licenseData.deletedDevices !== 'object') licenseData.deletedDevices = {};
+            licenseData.deletedDevices[dAlnum] = nowIso;
+            licenseData.deletedDeviceIds = Object.keys(licenseData.deletedDevices);
             licenseData.devices = licenseData.devices.filter(x => !isSameLicenseKey(x.machineId, dev.machineId));
-            licenseData.updatedAt = new Date().toISOString();
+            licenseData.updatedAt = nowIso;
             saveSystemLicensesLocal(licenseData);
-            pushSystemLicenses();
+            await pushSystemLicenses();
             enforceDeviceLicenseGate();
           });
         });
@@ -9395,15 +10119,12 @@
       });
 
       tbodyUsersLic.querySelectorAll('.sel-user-lic-key-quick').forEach(sel => {
-        sel.addEventListener('change', () => {
+        sel.addEventListener('change', async () => {
           if(!isMasterAdminUser(currentUser)) return;
           const u = (usersDb || []).find(x => x.id === sel.dataset.uid);
           if(!u) return;
           u.licenseKey = normalizeLicenseKey(sel.value || DEFAULT_MASTER_KEY);
-          ensureLicenseKeyExists(u.licenseKey, `Licencia Usuario ${u.username}`);
           saveUsers(usersDb);
-          saveSystemLicensesLocal(licenseData);
-          pushSystemLicenses();
           renderUsersTable();
           renderLicenseAdminUI();
         });
@@ -9430,20 +10151,21 @@
     }
   }
 
-  let systemLicensePlantUnsub = null;
-
   function listenToSystemLicenses(){
     if(systemLicenseUnsub) { systemLicenseUnsub(); systemLicenseUnsub = null; }
-    if(systemLicensePlantUnsub) { systemLicensePlantUnsub(); systemLicensePlantUnsub = null; }
     if(!firestoreDb) return;
 
     systemLicenseUnsub = firestoreDb.collection('pti_users').doc('__system_licenses__').onSnapshot(snapshot => {
       if(!snapshot.exists){
-        pushSystemLicenses();
+        if(isMasterAdminUser(currentUser)){
+          pushSystemLicenses();
+        }
         return;
       }
       const docData = snapshot.data();
       if(!docData || !docData.preferences) return;
+      updateLicenseSyncBadge('synced');
+      if(docData.lastClientId === CLIENT_SESSION_ID) return;
       const remoteLic = docData.preferences;
       if(remoteLic && typeof remoteLic === 'object'){
         licenseData = mergeLicenseData(licenseData, remoteLic);
@@ -9452,52 +10174,51 @@
       }
     }, err => {
       console.warn('Error en listener de licencias en tiempo real:', err);
+      updateLicenseSyncBadge('error', err && err.message ? err.message : 'Error de lectura');
     });
-
-    systemLicensePlantUnsub = firestoreDb.collection('pti_plant').doc('licenses').onSnapshot(snapshot => {
-      if(!snapshot.exists) return;
-      const pData = snapshot.data();
-      if(pData && (Array.isArray(pData.keys) || Array.isArray(pData.devices))){
-        licenseData = mergeLicenseData(licenseData, pData);
-        saveSystemLicensesLocal(licenseData);
-        enforceDeviceLicenseGate();
-      }
-    }, () => {});
   }
 
-  function pushSystemLicenses(){
-    if(!licenseData) return;
+  async function pushSystemLicenses(){
+    if(!licenseData) return { synced: false, error: 'Sin datos de licencia' };
     saveSystemLicensesLocal(licenseData);
-    if(!firestoreDb) return;
+    if(!firestoreDb){
+      updateLicenseSyncBadge('offline', 'Firebase no conectado');
+      return { synced: false, error: 'Sin conexión a la nube' };
+    }
+    updateLicenseSyncBadge('syncing');
     const uKey = getCurrentUsernameKey();
     const updatedByUser = (uKey && uKey !== 'guest') ? uKey : 'admin';
+    const nowIso = new Date().toISOString();
     const cleanPayload = {
       maxDevices: Math.max(1, parseInt(licenseData.maxDevices, 10) || 5),
-      updatedAt: licenseData.updatedAt || new Date().toISOString(),
-      deletedKeyCodes: licenseData.deletedKeyCodes || [],
-      deletedDeviceIds: licenseData.deletedDeviceIds || [],
+      quotaUpdatedAt: licenseData.quotaUpdatedAt || licenseData.updatedAt || nowIso,
+      updatedAt: licenseData.updatedAt || nowIso,
+      deletedKeys: licenseData.deletedKeys || {},
+      deletedDevices: licenseData.deletedDevices || {},
+      deletedKeyCodes: Object.keys(licenseData.deletedKeys || {}),
+      deletedDeviceIds: Object.keys(licenseData.deletedDevices || {}),
       keys: licenseData.keys || [],
       devices: licenseData.devices || []
     };
-    firestoreDb.collection('pti_users').doc('__system_licenses__').set({
-      username: '__system_licenses__',
-      preferences: cleanPayload,
-      updatedBy: updatedByUser,
-      updatedAt: new Date().toISOString(),
-      lastClientId: CLIENT_SESSION_ID
-    }).catch(err => {
+    try {
+      await Promise.race([
+        firestoreDb.collection('pti_users').doc('__system_licenses__').set({
+          username: '__system_licenses__',
+          preferences: cleanPayload,
+          updatedBy: updatedByUser,
+          updatedAt: nowIso,
+          lastClientId: CLIENT_SESSION_ID
+        }),
+        new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 5000))
+      ]);
+      updateLicenseSyncBadge('synced');
+      return { synced: true };
+    } catch(err){
+      const msg = err && err.message ? err.message : 'Error de red';
       console.warn('Error sincronizando licencias en pti_users:', err);
-    });
-
-    firestoreDb.collection('pti_plant').doc('licenses').set({
-      maxDevices: cleanPayload.maxDevices,
-      keys: cleanPayload.keys,
-      devices: cleanPayload.devices,
-      version: Date.now(),
-      updatedBy: updatedByUser,
-      updatedAt: new Date().toISOString(),
-      lastClientId: CLIENT_SESSION_ID
-    }).catch(() => {});
+      updateLicenseSyncBadge('error', msg);
+      return { synced: false, error: msg };
+    }
   }
 
   function bindLicenseSystemEvents(){
@@ -9508,6 +10229,41 @@
     if($('btn-regen-lic-code')){
       $('btn-regen-lic-code').addEventListener('click', () => {
         if($('in-lic-key-code')) $('in-lic-key-code').value = generateRandomLicenseCode();
+      });
+    }
+
+    if($('btn-sync-licenses-now')){
+      $('btn-sync-licenses-now').addEventListener('click', async () => {
+        const btn = $('btn-sync-licenses-now');
+        const orig = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = '⏳ Sincronizando...';
+        try {
+          const res = await fetchAndMergeRemoteLicensesOnce();
+          if(isMasterAdminUser(currentUser) && res.synced){
+            await pushSystemLicenses();
+          }
+          enforceDeviceLicenseGate();
+        } finally {
+          btn.disabled = false;
+          btn.textContent = orig;
+        }
+      });
+    }
+
+    if($('btn-lic-gate-refresh')){
+      $('btn-lic-gate-refresh').addEventListener('click', async () => {
+        showLicenseGateMsg('⏳ Sincronizando claves vigentes desde la nube...', false);
+        const res = await fetchAndMergeRemoteLicensesOnce();
+        enforceDeviceLicenseGate();
+        const st = evaluateCurrentDeviceLicense(licenseData);
+        if(st.allowed){
+          showLicenseGateMsg('✅ ¡Licencia activa sincronizada desde la nube!', false);
+        } else if(res.synced){
+          showLicenseGateMsg(`☁️ Claves actualizadas desde la nube (${(licenseData.keys || []).length} claves disponibles). Ingresa tu clave para activar.`, false);
+        } else {
+          showLicenseGateMsg('⚠️ No se pudo conectar a la nube. Verifica tu conexión a internet.', true);
+        }
       });
     }
 
@@ -9535,33 +10291,34 @@
       });
     }
 
-    // Guardar límite máximo de cupos (exclusivo para usuario "admin")
-    const updateMaxDevices = (newVal) => {
+    // Guardar límite máximo de cupos (exclusivo para usuario "admin", permite subir y bajar)
+    const updateMaxDevices = async (newVal) => {
       if(!isMasterAdminUser(currentUser)){
         alert('⛔ Solo el usuario "admin" puede modificar las licencias y el límite de cupos.');
-        return;
+        return false;
       }
       const parsed = Math.max(1, Math.min(500, parseInt(newVal, 10) || 1));
-      licenseData.maxDevices = parsed;
-      const master = (licenseData.keys || []).find(k => isSameLicenseKey(k.key, DEFAULT_MASTER_KEY));
-      if(master && master.maxSeats < parsed){
-        master.maxSeats = parsed;
+      const activeCount = getActiveDevicesCount(licenseData);
+      if(parsed < activeCount){
+        if(!confirm(`⚠️ Actualmente hay ${activeCount} equipo(s) activo(s) y vas a bajar el límite global a ${parsed}.\nNo se podrá activar ningún equipo nuevo hasta liberar cupos. ¿Continuar?`)) return false;
       }
-      licenseData.updatedAt = new Date().toISOString();
+      const nowIso = new Date().toISOString();
+      licenseData.maxDevices = parsed;
+      licenseData.quotaUpdatedAt = nowIso;
+      licenseData.updatedAt = nowIso;
       saveSystemLicensesLocal(licenseData);
-      pushSystemLicenses();
+      await pushSystemLicenses();
       enforceDeviceLicenseGate();
+      return true;
     };
 
     if($('btn-save-lic-quota')){
-      $('btn-save-lic-quota').addEventListener('click', () => {
-        if(!isMasterAdminUser(currentUser)){
-          alert('⛔ Solo el usuario "admin" puede modificar las licencias del sistema.');
-          return;
-        }
+      $('btn-save-lic-quota').addEventListener('click', async () => {
         const val = $('in-lic-max-devices') ? $('in-lic-max-devices').value : 5;
-        updateMaxDevices(val);
-        alert(`✅ Cupo máximo actualizado a ${licenseData.maxDevices} equipos permitidos.`);
+        const ok = await updateMaxDevices(val);
+        if(ok){
+          alert(`✅ Cupo máximo global actualizado a ${licenseData.maxDevices} equipos permitidos.`);
+        }
       });
     }
 
@@ -9579,7 +10336,7 @@
 
     // Crear nueva Clave de Activación (exclusivo para usuario "admin")
     if($('btn-create-lic-key')){
-      $('btn-create-lic-key').addEventListener('click', () => {
+      $('btn-create-lic-key').addEventListener('click', async () => {
         if(!isMasterAdminUser(currentUser)){
           alert('⛔ Solo el usuario "admin" puede generar o modificar claves de licencia.');
           return;
@@ -9587,34 +10344,49 @@
         const label = ($('in-lic-key-label') ? $('in-lic-key-label').value : '').trim() || 'Licencia Estación Empaque';
         const seats = Math.max(1, parseInt($('in-lic-key-seats') ? $('in-lic-key-seats').value : '1', 10) || 1);
         const exp = ($('in-lic-key-exp') && $('in-lic-key-exp').value) ? $('in-lic-key-exp').value : null;
-        const rawCode = ($('in-lic-key-code') && $('in-lic-key-code').value) ? $('in-lic-key-code').value : generateRandomLicenseCode();
+        const rawCode = ($('in-lic-key-code') && $('in-lic-key-code').value.trim()) ? $('in-lic-key-code').value : generateRandomLicenseCode();
         const code = normalizeLicenseKey(rawCode);
 
+        if(cleanKeyAlnum(code).length < 6){
+          alert('⚠️ La clave debe tener al menos 6 caracteres alfanuméricos (ej. AGV-2026-XXXX-XXXX).');
+          if($('in-lic-key-code')) $('in-lic-key-code').focus();
+          return;
+        }
+
+        const existingKey = (licenseData.keys || []).find(k => k && isSameLicenseKey(k.key, code));
+        if(existingKey){
+          if(!confirm(`La clave "${existingKey.key}" ya existe (${existingKey.label}). ¿Deseas actualizar sus cupos y vigencia?`)) return;
+        }
+
+        const nowIso = new Date().toISOString();
         const keyObj = ensureLicenseKeyExists(code, label, seats);
         if(keyObj){
           keyObj.label = label;
           keyObj.maxSeats = seats;
           keyObj.expiresAt = exp;
           keyObj.status = 'active';
-          keyObj.updatedAt = new Date().toISOString();
+          keyObj.updatedAt = nowIso;
         }
 
-        // Asegurar que el límite global de cupos permita al menos los asientos de la nueva clave
-        const activeCount = getActiveDevicesCount(licenseData);
-        if(activeCount + seats > licenseData.maxDevices){
-          licenseData.maxDevices = activeCount + seats;
-        }
-
-        licenseData.updatedAt = new Date().toISOString();
+        licenseData.updatedAt = nowIso;
         saveSystemLicensesLocal(licenseData);
-        pushSystemLicenses();
+        const syncRes = await pushSystemLicenses();
         renderLicenseAdminUI();
 
         if($('in-lic-key-label')) $('in-lic-key-label').value = '';
         if($('in-lic-key-code')) $('in-lic-key-code').value = generateRandomLicenseCode();
 
         try { navigator.clipboard.writeText(code); } catch(e){}
-        alert(`🔑 ¡Nueva Clave de Activación creada, guardada y copiada al portapapeles!\n\nClave: ${code}\nDestino: ${label}\nCupos: ${seats}\n\nPuedes usarla de inmediato en cualquier equipo o hacer clic en "🖥️ Usar en Este PC" en la tabla.`);
+
+        const activeGlobal = getActiveDevicesCount(licenseData);
+        const maxGlobal = Math.max(1, parseInt(licenseData.maxDevices, 10) || 5);
+        const quotaNote = activeGlobal >= maxGlobal
+          ? `\n\n⚠️ Nota: El cupo global actual está lleno (${activeGlobal}/${maxGlobal}). Recuerda ampliar el cupo global o liberar un PC antes de activar una nueva computadora.`
+          : '';
+        const cloudNote = syncRes && syncRes.synced
+          ? '☁️ Sincronizada en la nube (lista para activarse desde cualquier PC).'
+          : '⚠️ Guardada solo localmente (sin conexión a la nube en este momento).';
+        alert(`🔑 ¡Clave de Activación guardada y copiada al portapapeles!\n\nClave: ${code}\nDestino: ${label}\nCupos de clave: ${seats}\n${cloudNote}${quotaNote}`);
       });
     }
 
@@ -9631,37 +10403,43 @@
         : DEFAULT_MASTER_KEY;
 
       if(!cleanInput){
-        alert('Ingresa el Hardware ID del equipo (ej. AGV-XXXX-XXXX) o haz clic en "⚡ Activar Este PC Ahora".');
+        alert('Ingresa el Hardware ID del equipo (ej. AGV-XXXX-XXXX) o haz clic en "⚡ Activar Este PC".');
         if($('in-manual-device-id')) $('in-manual-device-id').focus();
         return;
       }
 
-      // Si el usuario pegó una Clave de Activación (formato AGV-YYYY-XXXX-XXXX) en vez de un Hardware ID, registrar la clave y activar este PC con ella
+      // Si el admin pegó una Clave de Activación existente (o en formato AGV-YYYY-XXXX-XXXX), activarla en este PC
       if(/^AGV-20\d{2}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(cleanInput) || isSameLicenseKey(cleanInput, DEFAULT_MASTER_KEY) || (licenseData.keys || []).some(k => isSameLicenseKey(k.key, cleanInput))){
-        ensureLicenseKeyExists(cleanInput, rawName, 1);
-        const ok = await activateCurrentDeviceWithKey(cleanInput, rawName);
+        const ok = await activateCurrentDeviceWithKey(cleanInput, rawName, { allowAdminAutoCreate: true });
         if(ok){
           if($('in-manual-device-id')) $('in-manual-device-id').value = '';
           if($('in-manual-device-name')) $('in-manual-device-name').value = '';
-          alert(`✅ Clave ${cleanInput} registrada y activada exitosamente en este equipo (${currentMachineInfo.machineId}).`);
+          alert(`✅ Clave ${cleanInput} activada exitosamente en este equipo (${currentMachineInfo.machineId}).`);
+        } else {
+          alert($('lic-gate-alert') ? $('lic-gate-alert').textContent : 'No se pudo activar la clave.');
         }
         return;
       }
 
       // Si es el Hardware ID de este mismo equipo, activarlo con la clave seleccionada
       if(isSameLicenseKey(cleanInput, currentMachineInfo.machineId)){
-        ensureLicenseKeyExists(selectedKey, rawName, 1);
-        const ok = await activateCurrentDeviceWithKey(selectedKey, rawName);
+        const ok = await activateCurrentDeviceWithKey(selectedKey, rawName, { allowAdminAutoCreate: true });
         if(ok){
           if($('in-manual-device-id')) $('in-manual-device-id').value = '';
           if($('in-manual-device-name')) $('in-manual-device-name').value = '';
           alert(`✅ Este equipo (${currentMachineInfo.machineId}) ha quedado activado con la clave ${selectedKey}.`);
+        } else {
+          alert($('lic-gate-alert') ? $('lic-gate-alert').textContent : 'No se pudo activar este equipo.');
         }
         return;
       }
 
       // Autorizar un Hardware ID remoto con la clave seleccionada
-      const keyObj = ensureLicenseKeyExists(selectedKey, 'Licencia Principal Planta AGV', 1);
+      const keyObj = (licenseData.keys || []).find(k => k && isSameLicenseKey(k.key, selectedKey)) || ensureLicenseKeyExists(selectedKey, 'Licencia Principal Planta AGV', 1);
+      const dAlnum = cleanKeyAlnum(cleanInput);
+      if(licenseData.deletedDevices && typeof licenseData.deletedDevices === 'object'){
+        delete licenseData.deletedDevices[dAlnum];
+      }
       if(Array.isArray(licenseData.deletedDeviceIds)){
         licenseData.deletedDeviceIds = licenseData.deletedDeviceIds.filter(id => !isSameLicenseKey(id, cleanInput));
       }
@@ -9669,22 +10447,25 @@
       const activeGlobal = getActiveDevicesCount(licenseData);
       const maxGlobal = Math.max(1, parseInt(licenseData.maxDevices, 10) || 5);
       const existing = (licenseData.devices || []).find(d => isSameLicenseKey(d.machineId, cleanInput));
+      const nowIso = new Date().toISOString();
 
       if((!existing || existing.status !== 'active') && activeGlobal >= maxGlobal){
         licenseData.maxDevices = activeGlobal + 1;
+        licenseData.quotaUpdatedAt = nowIso;
       }
 
-      const usedSeatsInKey = getKeyUsedSeats(keyObj.key, licenseData);
+      const usedSeatsInKey = (licenseData.devices || []).filter(d => d && d.status === 'active' && !isSameLicenseKey(d.machineId, cleanInput) && isSameLicenseKey(d.licenseKey, keyObj.key)).length;
       if(usedSeatsInKey >= (parseInt(keyObj.maxSeats, 10) || 1)){
         keyObj.maxSeats = usedSeatsInKey + 1;
+        keyObj.updatedAt = nowIso;
       }
 
-      const nowIso = new Date().toISOString();
       if(existing){
         existing.machineId = cleanInput;
         existing.status = 'active';
         existing.label = rawName;
         existing.licenseKey = keyObj.key;
+        existing.updatedAt = nowIso;
         existing.lastSeenAt = nowIso;
       } else {
         licenseData.devices.push({
@@ -9696,6 +10477,7 @@
           label: rawName,
           activatedBy: (currentUser && currentUser.username) ? currentUser.username : 'admin',
           activatedAt: nowIso,
+          updatedAt: nowIso,
           lastSeenAt: nowIso,
           currentUser: (currentUser && currentUser.username) ? currentUser.username : 'admin',
           status: 'active'
@@ -9707,7 +10489,7 @@
 
       licenseData.updatedAt = nowIso;
       saveSystemLicensesLocal(licenseData);
-      pushSystemLicenses();
+      await pushSystemLicenses();
       enforceDeviceLicenseGate();
       alert(`✅ El equipo ${cleanInput} ("${rawName}") ha sido autorizado con la clave ${keyObj.key}.`);
     };
@@ -9818,20 +10600,21 @@
 
         const activeGlobal = getActiveDevicesCount(licenseData);
         const maxGlobal = Math.max(1, parseInt(licenseData.maxDevices, 10) || 5);
+        const nowIso = new Date().toISOString();
         if(activeGlobal >= maxGlobal){
           if(autoExpand){
             licenseData.maxDevices = activeGlobal + 1;
+            licenseData.quotaUpdatedAt = nowIso;
           } else {
             showLicenseGateMsg('⚠️ El cupo está lleno. Marca la casilla "Ampliar +1 cupo" para autorizar este equipo.');
             return;
           }
         }
 
-        const masterKey = ensureLicenseKeyExists(DEFAULT_MASTER_KEY, 'Licencia Principal Planta AGV', licenseData.maxDevices);
-        await activateCurrentDeviceWithKey(masterKey.key, currentMachineInfo.hostname + ' (Admin Auth)');
-
-        // Iniciar sesión como el administrador y abrir pestaña Usuarios y Licencias
+        const masterKey = ensureLicenseKeyExists(DEFAULT_MASTER_KEY, 'Licencia Principal Planta AGV', Math.max(licenseData.maxDevices, activeGlobal + 1));
         setActiveSession(foundAdmin, true);
+        await activateCurrentDeviceWithKey(masterKey.key, currentMachineInfo.hostname + ' (Admin Auth)', { allowAdminAutoCreate: true });
+
         applyUserPermissions(foundAdmin);
         isLicenseGatePreviewMode = false;
         enforceDeviceLicenseGate();
@@ -10384,8 +11167,8 @@
         paisMuni: campoDef.muni,
         ggn: campoDef.ggn,
         fda: campoDef.fda || (baseRec && baseRec.fda) || '18543627422',
-        exportador: (baseRec && baseRec.exportador) || 'AGSOLO S.A.P.I. DE C.V.',
-        direccion: (baseRec && baseRec.direccion) || 'Antiguo Camino Santa Ines Mazatepec KM3, Santa Ines Mazatepec, Tala, Jalisco',
+        exportador: campoDef.exportador || (baseRec && baseRec.exportador) || 'AGSOLO S.A.P.I. DE C.V.',
+        direccion: campoDef.direccion || (baseRec && baseRec.direccion) || 'Antiguo Camino Santa Ines Mazatepec KM3, Santa Ines Mazatepec, Tala, Jalisco',
         distribuido: (baseRec && baseRec.distribuido) || 'The Fruitist Company, Los Angeles, CA 90067'
       };
       masterDb.push(targetRecord);
@@ -11098,18 +11881,32 @@
   const inLoteMob = $('mob-in-lote');
   bindStrict13DigitLotInput(inLoteMob);
 
-  document.querySelectorAll('.campo-ref-tag').forEach(tag => {
-    tag.addEventListener('click', ()=>{
+  // Delegación de eventos para Campos Oficiales (soporta campos dinámicos agregados por el usuario)
+  if($('campos-ref-container')){
+    $('campos-ref-container').addEventListener('click', (e)=>{
+      const tag = e.target.closest('.campo-ref-tag');
+      if(!tag || tag.disabled) return;
       const cLetra = tag.dataset.campo;
       selectOfficialCampo(cLetra);
     });
-  });
+  }
+  renderCamposUI();
+  bindCamposManagerEvents();
 
   if($('f-unidad')){
     $('f-unidad').addEventListener('input', (e)=>{
       const val = (e.target.value || '').trim().toUpperCase();
       if(MAPA_NOMBRE_A_LETRA[val]){
-        $('f-codigoUP').value = MAPA_NOMBRE_A_LETRA[val];
+        const l = MAPA_NOMBRE_A_LETRA[val];
+        $('f-codigoUP').value = l;
+        const cDef = CAMPOS_OFICIALES.find(c => c.letra === l);
+        if(cDef){
+          if($('f-paisMuni') && !$('f-paisMuni').value.trim()) $('f-paisMuni').value = cDef.muni;
+          if($('f-ggn') && !$('f-ggn').value.trim()) $('f-ggn').value = cDef.ggn;
+          if($('f-fda') && !$('f-fda').value.trim()) $('f-fda').value = cDef.fda;
+          if($('f-exportador') && !$('f-exportador').value.trim()) $('f-exportador').value = cDef.exportador;
+          if($('f-direccion') && !$('f-direccion').value.trim()) $('f-direccion').value = cDef.direccion;
+        }
       }
     });
   }
@@ -14156,13 +14953,16 @@ ${qtyCmd}
 
     // 7. Mobile Lote manejado bidireccionalmente por handleLoteInputChange arriba
 
-    // 8. Mobile Campo 1-Tap Buttons
-    document.querySelectorAll('.mob-campo-btn').forEach(btn => {
-      btn.addEventListener('click', ()=>{
+    // 8. Mobile Campo 1-Tap Buttons (event delegation para soportar campos dinámicos)
+    const mobCamposGridEl = $('mob-campos-grid') || document.querySelector('.mob-campos-grid');
+    if(mobCamposGridEl){
+      mobCamposGridEl.addEventListener('click', (e)=>{
+        const btn = e.target.closest('.mob-campo-btn');
+        if(!btn || btn.disabled) return;
         const campoLetter = btn.dataset.campo;
         selectOfficialCampo(campoLetter);
       });
-    });
+    }
 
     // 9. Mobile Copies Stepper
     const btnDec = $('mob-btn-copies-dec');
